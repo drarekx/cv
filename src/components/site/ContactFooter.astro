@@ -20,6 +20,9 @@ const scriptCopy = {
   offline: copy.offline,
   send: t.send,
   sending: t.sending,
+  copied: t.copied,
+  srEmailCopied: t.srEmailCopied,
+  srPhoneCopied: t.srPhoneCopied,
 };
 
 // Errors only show under `:user-invalid` (after the visitor touches the field or tries to send), never `:invalid`.
@@ -40,10 +43,34 @@ const fieldError = 'hidden text-[15px] font-medium text-lava group-has-[:user-in
           <div class="max-w-[520px] text-lg text-fog [&_a]:text-paper [&_a]:underline [&_a]:decoration-fageda [&_a]:underline-offset-4"><slot /></div>
         </div>
         <ul class="flex flex-col border-t border-line-dark text-[15px]">
-          <li class="border-b border-line-dark"><a href="mailto:fortea.gerard@mail.com" class="flex min-h-12 items-center justify-between gap-4 hover:text-fageda"><span>fortea.gerard@mail.com</span><span class="text-fog">{t.email}</span></a></li>
-          <li class="border-b border-line-dark"><a href="tel:+34616271011" class="flex min-h-12 items-center justify-between gap-4 hover:text-fageda"><span>+34 616 27 10 11</span><span class="text-fog">{t.phone}</span></a></li>
-          <li class="border-b border-line-dark"><a href="https://github.com/drarekx" target="_blank" rel="noopener noreferrer" class="flex min-h-12 items-center justify-between gap-4 hover:text-fageda"><span>github.com/drarekx</span><span class="text-fog">GitHub</span></a></li>
-          <li class="border-b border-line-dark"><a href="https://www.linkedin.com/in/gerard-fortea-a3863741/" target="_blank" rel="noopener noreferrer" class="flex min-h-12 items-center justify-between gap-4 hover:text-fageda"><span>linkedin.com/in/gerard-fortea</span><span class="text-fog">LinkedIn</span></a></li>
+          <li class="flex items-center justify-between gap-2 border-b border-line-dark">
+            <a href="mailto:fortea.gerard@mail.com" class="flex min-h-12 min-w-0 grow items-center justify-between gap-4 transition-colors duration-150 hover:text-fageda">
+              <span class="truncate">fortea.gerard@mail.com</span>
+              <span class="shrink-0 text-fog">{t.email}</span>
+            </a>
+            <button
+              type="button"
+              data-contact-copy-btn="fortea.gerard@mail.com"
+              data-copy-kind="email"
+              aria-label={t.copyEmail}
+              class="btn-tactile flex min-h-9 shrink-0 cursor-pointer items-center border border-line-dark px-2.5 font-mono text-xs text-fog hover:border-fageda hover:text-fageda"
+            >{useUi(lang).copy.copy}</button>
+          </li>
+          <li class="flex items-center justify-between gap-2 border-b border-line-dark">
+            <a href="tel:+34616271011" class="flex min-h-12 min-w-0 grow items-center justify-between gap-4 transition-colors duration-150 hover:text-fageda">
+              <span>+34 616 27 10 11</span>
+              <span class="shrink-0 text-fog">{t.phone}</span>
+            </a>
+            <button
+              type="button"
+              data-contact-copy-btn="+34616271011"
+              data-copy-kind="phone"
+              aria-label={t.copyPhone}
+              class="btn-tactile flex min-h-9 shrink-0 cursor-pointer items-center border border-line-dark px-2.5 font-mono text-xs text-fog hover:border-fageda hover:text-fageda"
+            >{useUi(lang).copy.copy}</button>
+          </li>
+          <li class="border-b border-line-dark"><a href="https://github.com/drarekx" target="_blank" rel="noopener noreferrer" class="group flex min-h-12 items-center justify-between gap-4 transition-colors duration-150 hover:text-fageda"><span>github.com/drarekx</span><span class="text-fog transition-colors group-hover:text-paper">GitHub ↗</span></a></li>
+          <li class="border-b border-line-dark"><a href="https://www.linkedin.com/in/gerard-fortea-a3863741/" target="_blank" rel="noopener noreferrer" class="group flex min-h-12 items-center justify-between gap-4 transition-colors duration-150 hover:text-fageda"><span>linkedin.com/in/gerard-fortea</span><span class="text-fog transition-colors group-hover:text-paper">LinkedIn ↗</span></a></li>
         </ul>
       </div>
 
@@ -94,7 +121,7 @@ const fieldError = 'hidden text-[15px] font-medium text-lava group-has-[:user-in
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
           <button
             type="submit"
-            class="flex min-h-[52px] cursor-pointer items-center gap-3 bg-fageda px-7 text-[15px] font-medium text-ink hover:bg-paper disabled:cursor-wait disabled:opacity-70"
+            class="btn-tactile flex min-h-[52px] cursor-pointer items-center gap-3 bg-fageda px-7 text-[15px] font-medium text-ink hover:bg-paper disabled:cursor-wait disabled:opacity-70"
           >{t.send}</button>
           <p class="text-sm text-fog">{copy.note} <a href={localePath(lang, '/privacitat')} class="text-paper underline underline-offset-2">{t.privacy}</a></p>
         </div>
@@ -145,7 +172,7 @@ const fieldError = 'hidden text-[15px] font-medium text-lava group-has-[:user-in
   if (form && done && copyEl) {
     // Translated texts, written by the component as JSON (see `scriptCopy`).
     const copy = JSON.parse(copyEl.textContent ?? '{}') as Record<
-      'doneTitle' | 'doneTitleNamed' | 'sendFailed' | 'offline' | 'send' | 'sending',
+      'doneTitle' | 'doneTitleNamed' | 'sendFailed' | 'offline' | 'send' | 'sending' | 'copied' | 'srEmailCopied' | 'srPhoneCopied',
       string
     >;
     const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
@@ -263,6 +290,47 @@ const fieldError = 'hidden text-[15px] font-medium text-lava group-has-[:user-in
       form.hidden = false;
       started.value = String(Date.now());
       form.querySelector<HTMLInputElement>('input[name="nom"]')!.focus();
+    });
+
+    // Quick copy buttons for email & phone.
+    document.querySelectorAll<HTMLButtonElement>('[data-contact-copy-btn]').forEach((btn) => {
+      const original = btn.textContent ?? '';
+      let timer: number | undefined;
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.contactCopyBtn ?? '';
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch {
+          return;
+        }
+        btn.textContent = `${copy.copied} ✓`;
+        btn.classList.add('border-fageda', 'text-fageda');
+        announcer.textContent = btn.dataset.copyKind === 'phone' ? copy.srPhoneCopied : copy.srEmailCopied;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('border-fageda', 'text-fageda');
+        }, 1800);
+      });
+    });
+
+    // Allow service cards (e.g. /serveis) to pre-fill the message without overwriting user text.
+    window.addEventListener('contact:prefill', (e) => {
+      const detail = (e as CustomEvent<{ text?: string }>).detail;
+      if (!detail?.text) return;
+      if (done && !done.hidden) {
+        done.hidden = true;
+        form.hidden = false;
+      }
+      const textarea = form.querySelector<HTMLTextAreaElement>('textarea[name="missatge"]');
+      if (textarea) {
+        if (!textarea.value.trim()) {
+          textarea.value = detail.text;
+        }
+        textarea.focus();
+        textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+      }
     });
 
     form.addEventListener('submit', async (event) => {

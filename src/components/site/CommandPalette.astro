@@ -1,0 +1,406 @@
+---
+/**
+ * Site-wide Command Palette (⌘K / Ctrl+K / `/`), built on native `<dialog>` top-layer.
+ * Mounted once in BaseLayout.astro so keyboard shortcuts work on every page.
+ */
+import { projects } from '../../data/projects';
+import { canonicalPath, langLabels, langNames, localePath, routeLangs, stripLang, type Lang } from '../../i18n';
+import { useUi } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useUi(lang).palette;
+
+const swatches: Record<string, string> = {
+  canconers: '#1db037',
+  'sepa-generator': '#a6f36b',
+  'xml-viewer': '#0ea5e9',
+  clientitos: '#b08d57',
+  chordy: '#5c8cff',
+  ledly: '#38a8ff',
+  wallpy: '#f2a65a',
+  atajoly: '#ff6a3d',
+  terminaly: '#6fdd8b',
+  'casino-tortella': '#55d8d2',
+  'combat-glosa': '#e5006d',
+};
+
+const base = stripLang(canonicalPath(Astro.url.pathname));
+const langOptions = routeLangs(base)
+  .filter((l) => l !== lang)
+  .map((l) => ({
+    label: `${langNames[l]} (${langLabels[l]})`,
+    meta: langLabels[l],
+    href: localePath(l, base),
+    keywords: `${l} ${langNames[l]} idioma language`,
+  }));
+
+type PaletteEntry = {
+  id: string;
+  group: 'sections' | 'projects' | 'actions' | 'languages';
+  label: string;
+  meta?: string;
+  swatch?: string;
+  href?: string;
+  external?: boolean;
+  copyValue?: string;
+  keywords: string;
+};
+
+const entries: PaletteEntry[] = [
+  // Sections
+  { id: 'sec-home', group: 'sections', label: t.items.home, href: localePath(lang, '/'), keywords: 'inici inicio home portada' },
+  { id: 'sec-gestio', group: 'sections', label: t.items.management, href: localePath(lang, '/#gestio'), swatch: '#1db037', keywords: 'gestio gestion management software' },
+  { id: 'sec-webs', group: 'sections', label: t.items.webProjects, href: localePath(lang, '/#webs'), swatch: '#ca4dfa', keywords: 'webs proyectos projectes web' },
+  { id: 'sec-apps', group: 'sections', label: t.items.apps, href: localePath(lang, '/#utilitats'), swatch: '#d07b18', keywords: 'apps utilitats utilidades mac tools' },
+  { id: 'sec-exp', group: 'sections', label: t.items.experience, href: localePath(lang, '/#experiencia'), keywords: 'cv experiencia experiència feina treball' },
+  { id: 'sec-serveis', group: 'sections', label: t.items.services, href: localePath(lang, '/serveis'), keywords: 'serveis servicios services pimes pymes olot garrotxa' },
+  { id: 'sec-contact', group: 'sections', label: t.items.contact, href: base === '/serveis' ? '#contacte' : localePath(lang, '/#contacte'), keywords: 'contacte contacto contact formulari mail' },
+
+  // Projects
+  ...projects.map((p) => ({
+    id: `proj-${p.slug}`,
+    group: 'projects' as const,
+    label: p.name,
+    meta: p.version ?? (p.kind === 'utility' ? 'web' : p.kind),
+    swatch: swatches[p.slug] ?? '#1db037',
+    href: localePath(lang, `/${p.slug}`),
+    keywords: `${p.name} ${p.slug} ${p.summary[lang]} ${p.kind}`,
+  })),
+
+  // Quick actions
+  { id: 'act-email', group: 'actions', label: t.items.copyEmail, meta: 'copy', copyValue: 'fortea.gerard@mail.com', keywords: 'email correu correo mail copiar copy' },
+  { id: 'act-phone', group: 'actions', label: t.items.copyPhone, meta: 'copy', copyValue: '+34616271011', keywords: 'telefon teléfono phone trucar copiar copy' },
+  { id: 'act-github', group: 'actions', label: 'GitHub', meta: '↗', href: 'https://github.com/drarekx', external: true, keywords: 'github codi codigo code repo' },
+  { id: 'act-linkedin', group: 'actions', label: 'LinkedIn', meta: '↗', href: 'https://www.linkedin.com/in/gerard-fortea-a3863741/', external: true, keywords: 'linkedin perfil cv' },
+
+  // Languages
+  ...langOptions.map((o, i) => ({
+    id: `lang-${i}`,
+    group: 'languages' as const,
+    label: o.label,
+    meta: o.meta,
+    href: o.href,
+    keywords: o.keywords,
+  })),
+];
+
+const groups: { key: PaletteEntry['group']; label: string }[] = [
+  { key: 'sections', label: t.groups.sections },
+  { key: 'projects', label: t.groups.projects },
+  { key: 'actions', label: t.groups.actions },
+  ...(langOptions.length > 0 ? [{ key: 'languages' as const, label: t.groups.languages }] : []),
+];
+
+const paletteCopy = {
+  copied: t.copied,
+};
+---
+<!-- Native modal <dialog>: browser handles top layer, inert page, Esc, focus containment & focus return. -->
+<dialog
+  id="cmd-palette"
+  closedby="any"
+  aria-labelledby="cmd-palette-title"
+  data-cmd-dialog
+  class="cmd-dialog m-auto mt-[10vh] w-[min(600px,calc(100vw-2rem))] max-h-[76vh] flex-col overflow-hidden border border-ink bg-paper p-0 font-display text-ink shadow-[8px_8px_0_var(--color-ink)]"
+>
+  <h1 id="cmd-palette-title" class="sr-only">{t.title}</h1>
+  <div class="flex items-center gap-3 border-b border-ink bg-white px-4 py-3">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4 shrink-0 text-graphite" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.5"></circle>
+      <path d="M10.5 10.5 14 14" stroke-linecap="square"></path>
+    </svg>
+    <input
+      type="search"
+      autofocus
+      autocomplete="off"
+      spellcheck="false"
+      data-cmd-input
+      placeholder={t.placeholder}
+      aria-label={t.placeholder}
+      aria-controls="cmd-palette-list"
+      class="w-full bg-transparent font-display text-base text-ink placeholder:text-graphite focus:outline-none"
+    />
+    <button
+      type="button"
+      data-cmd-close
+      aria-label={t.close}
+      class="btn-tactile flex min-h-9 shrink-0 cursor-pointer items-center border border-line px-2.5 font-mono text-xs text-graphite hover:border-ink hover:text-ink"
+    >Esc</button>
+  </div>
+
+  <div id="cmd-palette-list" data-cmd-list class="flex flex-1 flex-col overflow-y-auto px-2 py-2">
+    {groups.map((g) => (
+      <div data-cmd-group={g.key} class="mb-2 last:mb-0">
+        <div class="px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-graphite">{g.label}</div>
+        <ul class="flex flex-col">
+          {entries.filter((e) => e.group === g.key).map((item) => (
+            <li data-cmd-row data-keywords={item.keywords.toLowerCase()}>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  data-cmd-item
+                  data-cmd-id={item.id}
+                  class="flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-[15px] text-ink no-underline transition-colors duration-100 hover:bg-white focus-visible:bg-white data-[selected=true]:bg-ink data-[selected=true]:text-paper"
+                >
+                  <span class="flex min-w-0 items-center gap-3">
+                    {item.swatch ? (
+                      <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0" style={`background:${item.swatch}`}></span>
+                    ) : (
+                      <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 border border-current opacity-40"></span>
+                    )}
+                    <span class="truncate font-medium">{item.label}</span>
+                  </span>
+                  {item.meta && <span class="shrink-0 font-mono text-xs opacity-65">{item.meta}</span>}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  data-cmd-item
+                  data-cmd-id={item.id}
+                  data-copy-value={item.copyValue}
+                  class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-[15px] text-ink transition-colors duration-100 hover:bg-white focus-visible:bg-white data-[selected=true]:bg-ink data-[selected=true]:text-paper"
+                >
+                  <span class="flex min-w-0 items-center gap-3">
+                    <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 bg-fageda"></span>
+                    <span class="truncate font-medium">{item.label}</span>
+                  </span>
+                  <span data-cmd-meta class="shrink-0 font-mono text-xs opacity-65">{item.meta}</span>
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p data-cmd-empty hidden class="px-3 py-8 text-center text-sm text-graphite">{t.noResults}</p>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-white px-4 py-2 font-mono text-[11px] text-graphite">
+    <div class="flex items-center gap-4">
+      <span><kbd class="border border-line px-1">↑↓</kbd> {t.hintNavigate}</span>
+      <span><kbd class="border border-line px-1">↵</kbd> {t.hintSelect}</span>
+      <span><kbd class="border border-line px-1">Esc</kbd> {t.hintClose}</span>
+    </div>
+    <span data-cmd-live role="status" aria-live="polite" class="font-medium text-fageda-deep"></span>
+  </div>
+  <script type="application/json" data-cmd-copy set:html={JSON.stringify(paletteCopy)} />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-cmd-dialog]');
+  if (dialog) {
+    const input = dialog.querySelector<HTMLInputElement>('[data-cmd-input]')!;
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-cmd-close]')!;
+    const rows = Array.from(dialog.querySelectorAll<HTMLLIElement>('[data-cmd-row]'));
+    const groups = Array.from(dialog.querySelectorAll<HTMLElement>('[data-cmd-group]'));
+    const emptyMsg = dialog.querySelector<HTMLElement>('[data-cmd-empty]')!;
+    const live = dialog.querySelector<HTMLElement>('[data-cmd-live]')!;
+    const copyData = JSON.parse(dialog.querySelector('[data-cmd-copy]')?.textContent ?? '{}') as { copied?: string };
+
+    // Feature-detect native discrete display + overlay transitions (Firefox/Safari fallback).
+    let supportsDisplayTransition: boolean | undefined;
+    const canTransitionDisplay = () => {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    };
+    const supportsTopLayerExit = () => window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+
+    const closePalette = async () => {
+      if (!dialog.open) return;
+      if (!supportsTopLayerExit()) {
+        dialog.setAttribute('data-closing', '');
+        const animations = dialog.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 350)),
+          ]);
+        }
+        if (!dialog.hasAttribute('data-closing')) return;
+        dialog.removeAttribute('data-closing');
+      }
+      dialog.close();
+    };
+
+    let selectedIdx = 0;
+
+    const getVisibleItems = () =>
+      rows
+        .filter((r) => !r.hidden)
+        .map((r) => r.querySelector<HTMLElement>('[data-cmd-item]')!)
+        .filter(Boolean);
+
+    const highlight = (idx: number) => {
+      const visible = getVisibleItems();
+      visible.forEach((el) => delete el.dataset.selected);
+      if (visible.length === 0) {
+        selectedIdx = -1;
+        return;
+      }
+      selectedIdx = ((idx % visible.length) + visible.length) % visible.length;
+      const active = visible[selectedIdx];
+      active.dataset.selected = 'true';
+      active.scrollIntoView({ block: 'nearest' });
+    };
+
+    const filter = (raw: string) => {
+      const q = raw.trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/) : [];
+      let count = 0;
+
+      for (const row of rows) {
+        const hay = `${row.textContent?.toLowerCase() ?? ''} ${row.dataset.keywords ?? ''}`;
+        const ok = tokens.every((tok) => hay.includes(tok));
+        row.hidden = !ok;
+        if (ok) count++;
+      }
+
+      for (const g of groups) {
+        const hasVisible = Boolean(g.querySelector('[data-cmd-row]:not([hidden])'));
+        g.hidden = !hasVisible;
+      }
+
+      emptyMsg.hidden = count > 0;
+      highlight(0);
+    };
+
+    const openPalette = () => {
+      if (dialog.open) return;
+      dialog.removeAttribute('data-closing');
+      input.value = '';
+      live.textContent = '';
+      filter('');
+      dialog.showModal();
+      input.focus();
+    };
+
+    // Open buttons (e.g. SiteHeader ⌘K trigger)
+    document.querySelectorAll<HTMLElement>('[data-cmd-open]').forEach((btn) => {
+      btn.addEventListener('click', openPalette);
+    });
+
+    // Global keyboard shortcut: ⌘K, Ctrl+K, or `/` when not typing in an input/editable.
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closePalette();
+        else openPalette();
+        return;
+      }
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !dialog.open) {
+        const tag = (document.activeElement?.tagName ?? '').toLowerCase();
+        const editable = document.activeElement instanceof HTMLElement && document.activeElement.isContentEditable;
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !editable) {
+          e.preventDefault();
+          openPalette();
+        }
+      }
+    });
+
+    input.addEventListener('input', () => filter(input.value));
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        highlight(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        highlight(selectedIdx - 1);
+      } else if (e.key === 'Enter' && document.activeElement === input) {
+        const visible = getVisibleItems();
+        const active = visible[selectedIdx];
+        if (active) {
+          e.preventDefault();
+          active.click();
+        }
+      }
+    });
+
+    // Hovering an item syncs keyboard selection cleanly.
+    dialog.addEventListener('pointermove', (e) => {
+      const target = (e.target as Element | null)?.closest<HTMLElement>('[data-cmd-item]');
+      if (!target) return;
+      const visible = getVisibleItems();
+      const idx = visible.indexOf(target);
+      if (idx !== -1 && idx !== selectedIdx) highlight(idx);
+    });
+
+    // Handle clicks on copy items & hash links inside the same page.
+    dialog.addEventListener('click', async (e) => {
+      const item = (e.target as Element | null)?.closest<HTMLElement>('[data-cmd-item]');
+      if (!item) return;
+
+      const copyValue = item.dataset.copyValue;
+      if (copyValue) {
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText(copyValue);
+        } catch {
+          // Fallback ignored if clipboard blocked
+        }
+        const msg = copyData.copied ?? 'Copied!';
+        live.textContent = msg;
+        const meta = item.querySelector<HTMLElement>('[data-cmd-meta]');
+        const prev = meta?.textContent ?? '';
+        if (meta) meta.textContent = msg;
+        window.setTimeout(() => {
+          if (meta) meta.textContent = prev;
+          closePalette();
+        }, 600);
+        return;
+      }
+
+      if (item instanceof HTMLAnchorElement) {
+        const href = item.getAttribute('href') ?? '';
+        // If jumping to an anchor on this page, close modal first so scrolling works seamlessly.
+        if (href.startsWith('#') || (href.includes('#') && new URL(item.href).pathname === window.location.pathname)) {
+          await closePalette();
+        } else if (item.target === '_blank') {
+          closePalette();
+        }
+      }
+    });
+
+    closeBtn.addEventListener('click', () => closePalette());
+
+    // Route native cancel (Esc / closedby light dismiss) through animated exit fallback when needed.
+    dialog.addEventListener('cancel', (e) => {
+      if (!supportsTopLayerExit()) {
+        e.preventDefault();
+        closePalette();
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    // Fallback for Safari (lacks `closedby="any"`): light dismiss only when press + release are outside bounds.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) closePalette();
+      });
+    }
+  }
+</script>

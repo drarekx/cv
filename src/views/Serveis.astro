@@ -112,8 +112,11 @@ const jsonLd = {
           </h1>
           <p class="max-w-[640px] text-lg leading-relaxed text-graphite [&_strong]:font-medium [&_strong]:text-ink" set:html={t.hero.intro} />
           <div class="flex flex-wrap gap-3">
-            <a href="#contacte" class="flex min-h-[52px] items-center gap-3 bg-ink px-7 text-[15px] font-medium text-paper hover:bg-fageda hover:text-ink">{t.hero.ctaContact}</a>
-            <a href="#serveis" class="flex min-h-[52px] items-center border border-ink px-7 text-[15px] font-medium hover:bg-ink hover:text-paper">{t.hero.ctaServices}</a>
+            <a href="#contacte" class="btn-tactile group flex min-h-[52px] items-center gap-2 bg-ink px-7 text-[15px] font-medium text-paper hover:bg-fageda hover:text-ink">
+              <span>{t.hero.ctaContact}</span>
+              <span aria-hidden="true" class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1">→</span>
+            </a>
+            <a href="#serveis" class="btn-tactile flex min-h-[52px] items-center border border-ink px-7 text-[15px] font-medium hover:bg-ink hover:text-paper">{t.hero.ctaServices}</a>
           </div>
         </div>
         <dl class="m-0 flex-[0_1_330px] border-t border-ink text-[15px]">
@@ -132,10 +135,21 @@ const jsonLd = {
         <p class="max-w-[440px] leading-relaxed text-graphite">{t.services.text}</p>
       </div>
       <div class="grid gap-px border border-ink bg-ink md:grid-cols-2">
-        {services.map(({ title, description }) => (
-          <article class="flex flex-col gap-5 bg-paper p-8 transition-colors hover:bg-white">
-            <h3 class="font-display text-[26px] leading-tight font-medium tracking-[-0.02em]">{title}</h3>
-            <p class="text-[15px] leading-relaxed text-graphite">{description}</p>
+        {services.map(({ title, description, icon }) => (
+          <article class="reveal-up group flex flex-col gap-5 bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-[26px] leading-tight font-medium tracking-[-0.02em]">{title}</h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-6 w-6 shrink-0 text-graphite transition-colors duration-200 group-hover:text-fageda-deep" aria-hidden="true" set:html={icon} />
+            </div>
+            <p class="grow text-[15px] leading-relaxed text-graphite">{description}</p>
+            <button
+              type="button"
+              data-service-ask={`${t.services.prefillPrefix}${title}. `}
+              class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-start text-[15px] font-medium text-ink underline decoration-line decoration-2 underline-offset-[6px] transition-[text-decoration-color] duration-200 hover:decoration-fageda"
+            >
+              <span>{t.services.askAbout}</span>
+              <span aria-hidden="true" class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1">→</span>
+            </button>
           </article>
         ))}
       </div>
@@ -170,4 +184,15 @@ const jsonLd = {
   <ContactFooter lang={lang} title={t.contact.title} voice="vos">
     {t.contact.text}
   </ContactFooter>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-service-ask]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.serviceAsk ?? '';
+        const target = document.getElementById('contacte');
+        target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        window.dispatchEvent(new CustomEvent('contact:prefill', { detail: { text } }));
+      });
+    });
+  </script>
 </BaseLayout>

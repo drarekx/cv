@@ -72,6 +72,8 @@ const ca = {
     ],
     examples:
       'Alguns exemples recents: la web del <a href="/casino-tortella">Casino de Tortellà</a>, la del <a href="/combat-glosa">Combat de Glosa</a> i la meva especialitat, les <a href="/#gestio">aplicacions de gestió a mida</a>.',
+    askAbout: 'Consultar aquest servei',
+    prefillPrefix: 'Hola Gerard, voldríem parlar sobre: ',
   },
 
   // Nearby: where and with what
@@ -153,6 +155,8 @@ const es: ServeisText = {
     ],
     examples:
       'Algunos ejemplos recientes: la web del <a href="/casino-tortella">Casino de Tortellà</a>, la del <a href="/combat-glosa">Combat de Glosa</a> y mi especialidad, las <a href="/#gestio">aplicaciones de gestión a medida</a>.',
+    askAbout: 'Consultar este servicio',
+    prefillPrefix: 'Hola Gerard, nos gustaría hablar sobre: ',
   },
 
   nearby: {
@@ -230,6 +234,8 @@ const en: ServeisText = {
     ],
     examples:
       'Some recent examples: the <a href="/casino-tortella">Casino de Tortellà</a> website, the <a href="/combat-glosa">Combat de Glosa</a> one and my specialty, <a href="/#gestio">custom business software</a>.',
+    askAbout: 'Ask about this service',
+    prefillPrefix: "Hi Gerard, we'd like to talk about: ",
   },
 
   nearby: {

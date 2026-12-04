@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { alternates, defaultLang, ogLocale, type Lang } from '../i18n';
 import { useUi } from '../i18n/ui';
+import CommandPalette from '../components/site/CommandPalette.astro';
 
 interface Props {
   /** Language of this page: sets `<html lang>`, og:locale and the default texts. */
@@ -110,5 +111,6 @@ const xDefault = others.find((a) => a.lang === defaultLang);
   <body class={bodyClass}>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:px-5 focus:py-3 focus:font-medium focus:text-paper">{t.skipLink}</a>
     <slot />
+    <CommandPalette lang={lang} />
   </body>
 </html>

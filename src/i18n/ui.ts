@@ -25,6 +25,7 @@ const ca = {
     experience: 'Experiència',
     services: 'Serveis',
     contact: 'Contacte',
+    quickJump: 'Cerca ràpida i dreceres (⌘K)',
   },
 
   // LangSwitch
@@ -45,6 +46,11 @@ const ca = {
     sending: 'Enviant…',
     privacy: 'Privacitat',
     sendAnother: "Envia'n un altre",
+    copyEmail: 'Copia el correu',
+    copyPhone: 'Copia el telèfon',
+    copied: 'Copiat',
+    srEmailCopied: 'Correu copiat al porta-retalls',
+    srPhoneCopied: 'Telèfon copiat al porta-retalls',
     /** Copy that changes with the voice. `{name}` is replaced by the sender's first name. */
     voice: {
       tu: {
@@ -102,6 +108,35 @@ const ca = {
     copied: 'Copiat',
     srCopied: 'Ordre copiada',
   },
+
+  // CommandPalette (<dialog> quick launcher)
+  palette: {
+    title: 'Anar a…',
+    placeholder: 'Cerca un projecte, secció o acció…',
+    close: 'Tanca',
+    noResults: 'Cap resultat per aquesta cerca.',
+    hintNavigate: 'moure',
+    hintSelect: 'obrir',
+    hintClose: 'tancar',
+    groups: {
+      sections: 'Seccions',
+      projects: 'Projectes',
+      actions: 'Accions ràpides',
+      languages: 'Idioma',
+    },
+    items: {
+      home: 'Inici',
+      management: 'Aplicacions de gestió',
+      webProjects: 'Projectes web',
+      apps: 'Apps i utilitats',
+      experience: 'Experiència i CV',
+      services: 'Serveis per a pimes',
+      contact: 'Contacte',
+      copyEmail: 'Copia el correu (fortea.gerard@mail.com)',
+      copyPhone: 'Copia el telèfon (+34 616 27 10 11)',
+    },
+    copied: 'Copiat!',
+  },
 };
 
 export type Ui = typeof ca;
@@ -121,6 +156,7 @@ const es: Ui = {
     experience: 'Experiencia',
     services: 'Servicios',
     contact: 'Contacto',
+    quickJump: 'Búsqueda rápida y atajos (⌘K)',
   },
 
   langSwitch: {
@@ -139,6 +175,11 @@ const es: Ui = {
     sending: 'Enviando…',
     privacy: 'Privacidad',
     sendAnother: 'Enviar otro',
+    copyEmail: 'Copiar correo',
+    copyPhone: 'Copiar teléfono',
+    copied: 'Copiado',
+    srEmailCopied: 'Correo copiado al portapapeles',
+    srPhoneCopied: 'Teléfono copiado al portapapeles',
     voice: {
       tu: {
         heading: 'Escríbeme',
@@ -191,6 +232,34 @@ const es: Ui = {
     copied: 'Copiado',
     srCopied: 'Comando copiado',
   },
+
+  palette: {
+    title: 'Ir a…',
+    placeholder: 'Busca un proyecto, sección o acción…',
+    close: 'Cerrar',
+    noResults: 'Sin resultados para esa búsqueda.',
+    hintNavigate: 'mover',
+    hintSelect: 'abrir',
+    hintClose: 'cerrar',
+    groups: {
+      sections: 'Secciones',
+      projects: 'Proyectos',
+      actions: 'Acciones rápidas',
+      languages: 'Idioma',
+    },
+    items: {
+      home: 'Inicio',
+      management: 'Aplicaciones de gestión',
+      webProjects: 'Proyectos web',
+      apps: 'Apps y utilidades',
+      experience: 'Experiencia y CV',
+      services: 'Servicios para pymes',
+      contact: 'Contacto',
+      copyEmail: 'Copiar correo (fortea.gerard@mail.com)',
+      copyPhone: 'Copiar teléfono (+34 616 27 10 11)',
+    },
+    copied: '¡Copiado!',
+  },
 };
 
 const en: Ui = {
@@ -208,6 +277,7 @@ const en: Ui = {
     experience: 'Experience',
     services: 'Services',
     contact: 'Contact',
+    quickJump: 'Quick search and shortcuts (⌘K)',
   },
 
   langSwitch: {
@@ -226,6 +296,11 @@ const en: Ui = {
     sending: 'Sending…',
     privacy: 'Privacy',
     sendAnother: 'Send another one',
+    copyEmail: 'Copy email',
+    copyPhone: 'Copy phone',
+    copied: 'Copied',
+    srEmailCopied: 'Email copied to clipboard',
+    srPhoneCopied: 'Phone copied to clipboard',
     voice: {
       tu: {
         heading: 'Write to me',
@@ -277,6 +352,34 @@ const en: Ui = {
     copy: 'Copy',
     copied: 'Copied',
     srCopied: 'Command copied',
+  },
+
+  palette: {
+    title: 'Jump to…',
+    placeholder: 'Search a project, section or action…',
+    close: 'Close',
+    noResults: 'No matching results.',
+    hintNavigate: 'navigate',
+    hintSelect: 'open',
+    hintClose: 'close',
+    groups: {
+      sections: 'Sections',
+      projects: 'Projects',
+      actions: 'Quick actions',
+      languages: 'Language',
+    },
+    items: {
+      home: 'Home',
+      management: 'Business software',
+      webProjects: 'Web projects',
+      apps: 'Apps and utilities',
+      experience: 'Experience & CV',
+      services: 'Services for small businesses',
+      contact: 'Contact',
+      copyEmail: 'Copy email (fortea.gerard@mail.com)',
+      copyPhone: 'Copy phone (+34 616 27 10 11)',
+    },
+    copied: 'Copied!',
   },
 };
 

@@ -45,6 +45,8 @@ const ca = {
     management: 'Aplicacions de gestió',
     web: 'Projectes web',
     apps: 'Apps i utilitats',
+    pausePulses: 'Pausa els polsos del circuit',
+    playPulses: 'Reprèn els polsos del circuit',
   },
 
   // #gestio
@@ -131,16 +133,25 @@ const ca = {
   experience: {
     title: 'Experiència',
     text: "Del primer ecommerce, el 2008, al rol d'analista i programador sènior fullstack.",
+    carouselLabel: 'Fitxes de trajectòria professional',
+    slideRole: 'fitxa',
+    slideOf: '{n} de {total}',
+    prev: 'Fitxa anterior',
+    next: 'Fitxa següent',
+    swipeHint: 'Llisca amb el dit o passa fitxes',
+    timelineLabel: 'Tria una etapa',
+    goTo: 'Anar a',
+    statusTemplate: 'Fitxa {n} de {total}: {role}, {company}',
     jobs: [
       {
-        role: 'Soci tecnològic i desenvolupador sènior full stack',
+        role: 'Responsable tècnic i desenvolupador sènior full stack',
         period: '01/2025 – actualitat',
         company: 'Labsystems Arquitectura i Gestió',
         location: 'Barcelona',
         tasks: [
-          "Retorn a l'empresa on vaig treballar anys enrere, aquesta vegada assumint un rol més ampli com a analista i programador fullstack.",
-          "Participació en projectes web principalment de l'àmbit turístic, a més d'altres sectors, cobrint tant el frontend com el backend.",
-          "Anàlisi de requeriments, disseny de solucions i desenvolupament d'aplicacions web a mida.",
+          "Retorn a l'empresa amb més responsabilitat, portant els projectes de principi a fi: anàlisi de necessitats amb clients, planificació i seguiment.",
+          "Gestió de projectes web, principalment del sector turístic i també d'altres àmbits, tant al frontend com al backend.",
+          "Disseny de solucions, presa de decisions tècniques i desenvolupament d'aplicacions web a mida.",
         ],
       },
       {
@@ -191,6 +202,11 @@ const ca = {
   // #habilitats: skills, education and languages
   skills: {
     title: 'Habilitats',
+    hint: 'Prem una tecnologia per veure on la faig servir.',
+    clear: 'Netejar',
+    projectsLabel: 'Projectes',
+    experienceLabel: 'Experiència',
+    jumpExperience: "Veure a l'experiència",
     development: 'Desenvolupament',
     systems: 'Sistemes',
     management: 'Gestió',
@@ -255,6 +271,8 @@ const es: HomeText = {
     management: 'Aplicaciones de gestión',
     web: 'Proyectos web',
     apps: 'Apps y utilidades',
+    pausePulses: 'Pausar los pulsos del circuito',
+    playPulses: 'Reanudar los pulsos del circuito',
   },
 
   management: {
@@ -333,16 +351,25 @@ const es: HomeText = {
   experience: {
     title: 'Experiencia',
     text: 'Del primer ecommerce, en 2008, al rol de analista y programador sénior fullstack.',
+    carouselLabel: 'Fichas de trayectoria profesional',
+    slideRole: 'ficha',
+    slideOf: '{n} de {total}',
+    prev: 'Ficha anterior',
+    next: 'Ficha siguiente',
+    swipeHint: 'Desliza con el dedo o pasa fichas',
+    timelineLabel: 'Elige una etapa',
+    goTo: 'Ir a',
+    statusTemplate: 'Ficha {n} de {total}: {role}, {company}',
     jobs: [
       {
-        role: 'Socio tecnológico y desarrollador sénior full stack',
+        role: 'Responsable técnico y desarrollador sénior full stack',
         period: '01/2025 – actualidad',
         company: 'Labsystems Arquitectura i Gestió',
         location: 'Barcelona',
         tasks: [
-          'Vuelta a la empresa en la que trabajé años atrás, esta vez asumiendo un rol más amplio como analista y programador fullstack.',
-          'Participación en proyectos web principalmente del ámbito turístico, además de otros sectores, cubriendo tanto el frontend como el backend.',
-          'Análisis de requisitos, diseño de soluciones y desarrollo de aplicaciones web a medida.',
+          'Vuelta a la empresa con mayor responsabilidad, llevando los proyectos de principio a fin: análisis de necesidades con clientes, planificación y seguimiento.',
+          'Gestión de proyectos web, principalmente del sector turístico y también de otros ámbitos, tanto en frontend como en backend.',
+          'Diseño de soluciones, toma de decisiones técnicas y desarrollo de aplicaciones web a medida.',
         ],
       },
       {
@@ -392,6 +419,11 @@ const es: HomeText = {
 
   skills: {
     title: 'Habilidades',
+    hint: 'Pulsa una tecnología para ver dónde la uso.',
+    clear: 'Limpiar',
+    projectsLabel: 'Proyectos',
+    experienceLabel: 'Experiencia',
+    jumpExperience: 'Ver en experiencia',
     development: 'Desarrollo',
     systems: 'Sistemas',
     management: 'Gestión',
@@ -452,6 +484,8 @@ const en: HomeText = {
     management: 'Business software',
     web: 'Web projects',
     apps: 'Apps and utilities',
+    pausePulses: 'Pause circuit pulses',
+    playPulses: 'Play circuit pulses',
   },
 
   management: {
@@ -529,16 +563,25 @@ const en: HomeText = {
   experience: {
     title: 'Experience',
     text: 'From my first e-commerce site, in 2008, to analyst and senior full-stack developer.',
+    carouselLabel: 'Career timeline cards',
+    slideRole: 'card',
+    slideOf: '{n} of {total}',
+    prev: 'Previous card',
+    next: 'Next card',
+    swipeHint: 'Swipe or flip through cards',
+    timelineLabel: 'Choose a role',
+    goTo: 'Go to',
+    statusTemplate: 'Card {n} of {total}: {role}, {company}',
     jobs: [
       {
-        role: 'Technology partner and senior full-stack developer',
+        role: 'Technical lead and senior full-stack developer',
         period: '01/2025 – present',
         company: 'Labsystems Arquitectura i Gestió',
         location: 'Barcelona',
         tasks: [
-          'Back at the company I worked for years ago, this time in a broader role as analyst and full-stack developer.',
-          'Web projects, mainly in tourism but also in other sectors, covering both frontend and backend.',
-          'Requirements analysis, solution design and custom web application development.',
+          'Returned to the company with broader responsibility, leading projects end to end: client needs analysis, planning and follow-up.',
+          'Management of web projects, mainly in tourism as well as other sectors, covering both frontend and backend.',
+          'Solution design, technical decision-making and custom web application development.',
         ],
       },
       {
@@ -588,6 +631,11 @@ const en: HomeText = {
 
   skills: {
     title: 'Skills',
+    hint: 'Click a skill to see where I use it.',
+    clear: 'Clear',
+    projectsLabel: 'Projects',
+    experienceLabel: 'Experience',
+    jumpExperience: 'See in experience',
     development: 'Development',
     systems: 'Systems',
     management: 'Management',

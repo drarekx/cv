@@ -111,3 +111,170 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Cross-document View Transitions (progressive enhancement; Safari/Chrome/Edge). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+.site-header-vt {
+  view-transition-name: site-header;
+}
+
+/* Reading progress hairline integrated in SiteHeader. */
+.scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background-color: var(--scroll-accent, var(--color-fageda));
+  transition: background-color 300ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .scroll-progress {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Editorial scroll-driven section & card entrances (compositor-only, decorative progressive enhancement). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes editorial-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-up {
+      animation: editorial-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+/* Tactile editorial cards & buttons. */
+.btn-tactile {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 120ms ease,
+    box-shadow 180ms ease;
+}
+.btn-tactile:active {
+  transform: translateY(1px);
+}
+
+.card-lift {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 200ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-lift:hover,
+  .card-lift:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+}
+
+/* Native top-layer modal dialog (Command Palette): scroll containment + discrete entry/exit transitions. */
+dialog.cmd-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.cmd-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(11 12 14 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.cmd-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-behavior: allow-discrete;
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+dialog.cmd-dialog[open] {
+  display: flex;
+}
+
+dialog.cmd-dialog[open]:not([data-closing]) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(-10px) scale(0.98);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(11 12 14 / 0.55);
+    backdrop-filter: blur(2px);
+
+    @starting-style {
+      background-color: rgb(11 12 14 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cmd-dialog,
+  dialog.cmd-dialog::backdrop {
+    transition-duration: 80ms;
+  }
+}
