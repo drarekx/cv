@@ -12,7 +12,7 @@ const ca = {
   meta: {
     title: 'Gerard Fortea · Programador sènior a Olot · Aplicacions de gestió',
     description:
-      "Gerard Fortea, programador sènior a la Garrotxa (Olot) amb més de 15 anys d'experiència. Aplicacions de gestió a mida amb Vue, TypeScript, PHP i Laravel.",
+      "Gerard Fortea, programador sènior a la Garrotxa (Olot) amb més de 15 anys d'experiència. Aplicacions de gestió a mida, automatitzacions i assessorament en IA per a empreses i entitats.",
     jobTitle: 'Programador sènior fullstack',
     personDescription:
       'Programador sènior a la Garrotxa (Olot) especialitzat en aplicacions de gestió a mida amb les últimes tecnologies.',
@@ -39,7 +39,7 @@ const ca = {
     pauseMarquee: 'Pausa la marquesina',
     playMarquee: 'Reprèn la marquesina',
     intro:
-      "Soc en <strong>Gerard Fortea</strong>, programador sènior a Olot i la Garrotxa amb més de 15 anys d'experiència. Desenvolupo <strong>aplicacions de gestió a mida</strong> per a empreses, escoles i entitats, amb Vue, TypeScript, PHP i Laravel.",
+      "Soc en <strong>Gerard Fortea</strong>, programador sènior a Olot i la Garrotxa amb més de 15 anys d'experiència. Desenvolupo <strong>aplicacions de gestió a mida</strong>, <strong>automatitzacions</strong> i ofereixo <strong>assessorament en IA</strong> per a empreses, escoles i entitats.",
     ctaContact: "Explica'm el teu projecte",
     ctaCv: 'Llegir el CV',
   },
@@ -246,7 +246,7 @@ const es: HomeText = {
   meta: {
     title: 'Gerard Fortea · Programador sénior en Olot · Aplicaciones de gestión',
     description:
-      'Gerard Fortea, programador sénior en la Garrotxa (Olot) con más de 15 años de experiencia. Aplicaciones de gestión a medida con Vue, TypeScript, PHP y Laravel.',
+      'Gerard Fortea, programador sénior en la Garrotxa (Olot) con más de 15 años de experiencia. Aplicaciones de gestión a medida, automatizaciones y asesoramiento en IA para empresas y entidades.',
     jobTitle: 'Programador sénior fullstack',
     personDescription:
       'Programador sénior en la Garrotxa (Olot) especializado en aplicaciones de gestión a medida con las últimas tecnologías.',
@@ -272,7 +272,7 @@ const es: HomeText = {
     pauseMarquee: 'Pausar la marquesina',
     playMarquee: 'Reanudar la marquesina',
     intro:
-      'Soy <strong>Gerard Fortea</strong>, programador sénior en Olot y la Garrotxa con más de 15 años de experiencia. Desarrollo <strong>aplicaciones de gestión a medida</strong> para empresas, escuelas y entidades, con Vue, TypeScript, PHP y Laravel.',
+      'Soy <strong>Gerard Fortea</strong>, programador sénior en Olot y la Garrotxa con más de 15 años de experiencia. Desarrollo <strong>aplicaciones de gestión a medida</strong>, <strong>automatizaciones</strong> y ofrezco <strong>asesoramiento en IA</strong> para empresas, escuelas y entidades.',
     ctaContact: 'Cuéntame tu proyecto',
     ctaCv: 'Leer el CV',
   },
@@ -466,7 +466,7 @@ const en: HomeText = {
   meta: {
     title: 'Gerard Fortea · Senior developer in Olot · Business software',
     description:
-      'Gerard Fortea, senior developer in la Garrotxa (Olot) with over 15 years of experience. Custom business software built with Vue, TypeScript, PHP and Laravel.',
+      'Gerard Fortea, senior developer in la Garrotxa (Olot) with over 15 years of experience. Custom business software, process automation and AI consulting for companies and nonprofits.',
     jobTitle: 'Senior full-stack developer',
     personDescription: 'Senior developer in la Garrotxa (Olot) who builds custom business software with current technologies.',
     knowsAbout: ['Custom business software', 'Full-stack web development', 'Artificial intelligence'],
@@ -491,7 +491,7 @@ const en: HomeText = {
     pauseMarquee: 'Pause headline ticker',
     playMarquee: 'Play headline ticker',
     intro:
-      "I'm <strong>Gerard Fortea</strong>, a senior developer in Olot and la Garrotxa with over 15 years of experience. I build <strong>custom business software</strong> for companies, schools and nonprofits, with Vue, TypeScript, PHP and Laravel.",
+      "I'm <strong>Gerard Fortea</strong>, a senior developer in Olot and la Garrotxa with over 15 years of experience. I build <strong>custom business software</strong>, <strong>process automations</strong> and offer <strong>AI consulting</strong> for companies, schools and nonprofits.",
     ctaContact: 'Tell me about your project',
     ctaCv: 'Read my CV',
   },
