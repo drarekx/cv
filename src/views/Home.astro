@@ -208,6 +208,17 @@ const openSource = [
   { href: href('/terminaly'), name: 'Terminaly', version: project('terminaly').version, swatch: '#6fdd8b', text: project('terminaly').summary[lang] },
 ];
 
+const marqueeItems = t.hero.marquee.map((item) => ({
+  ...item,
+  href: item.href.startsWith('/') ? href(item.href) : item.href,
+}));
+/** Three rows matching the three corporate accents & the three volcanic ridges directly below. */
+const marqueeRows = [
+  { items: marqueeItems.slice(0, 3), accent: 'var(--color-fageda)', trackClass: 'marquee-track-1', bgClass: 'bg-white', isHeading: true },
+  { items: marqueeItems.slice(3, 6), accent: 'var(--color-violeta)', trackClass: 'marquee-track-2', bgClass: 'bg-paper/75 border-t border-line', isHeading: false },
+  { items: marqueeItems.slice(6, 9), accent: 'var(--color-lava)', trackClass: 'marquee-track-3', bgClass: 'bg-white border-t border-line', isHeading: false },
+];
+
 const cardClass = 'card-lift group flex flex-col border border-ink bg-white text-ink no-underline';
 /** Card previews start a little dark and light up on hover or keyboard focus. */
 const previewClass = 'brightness-85 transition-[filter] duration-300 group-hover:brightness-100 group-focus-visible:brightness-100';
@@ -227,14 +238,87 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
   <SiteHeader lang={lang} current="home" />
 
   <main id="main" tabindex="-1" class="outline-none">
-    <section id="inici" class="mx-auto max-w-[1200px] px-6 pt-16 pb-10">
-      <div class="flex flex-wrap items-end gap-x-16 gap-y-10">
-        <div class="flex min-w-0 flex-[1_1_600px] flex-col gap-7">
-          <h1 class="flex flex-col gap-5 font-display font-medium">
-            <span class="text-xl tracking-[-0.01em] text-graphite">{t.hero.kicker}</span>
-            <span class="text-[clamp(46px,7.2vw,104px)] leading-[0.92] tracking-[-0.045em]">{t.hero.title}</span>
-          </h1>
-          <p class="max-w-[600px] text-lg leading-relaxed text-graphite [&_strong]:font-medium [&_strong]:text-ink" set:html={t.hero.intro} />
+    <section id="inici" class="pt-12 pb-10 sm:pt-14">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6 pb-5">
+        <p class="font-display text-lg tracking-[-0.01em] text-graphite sm:text-xl">{t.hero.kicker}</p>
+        <button
+          type="button"
+          data-marquee-toggle
+          data-label-pause={t.hero.pauseMarquee}
+          data-label-play={t.hero.playMarquee}
+          aria-label={t.hero.pauseMarquee}
+          class="hidden motion-safe:inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center text-graphite/70 transition-colors duration-200 hover:text-ink"
+        >
+          <span class="flex h-7 w-7 items-center justify-center border border-line bg-white">
+            <svg data-marquee-pause viewBox="0 0 12 12" fill="currentColor" class="h-2.5 w-2.5" aria-hidden="true">
+              <rect x="2" y="1.5" width="2.5" height="9"></rect>
+              <rect x="7.5" y="1.5" width="2.5" height="9"></rect>
+            </svg>
+            <svg data-marquee-play viewBox="0 0 12 12" fill="currentColor" class="hidden h-2.5 w-2.5" aria-hidden="true">
+              <path d="M2.5 1.5 10.5 6 2.5 10.5Z"></path>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Full-bleed monumental 3-row counter-directional marquee echoing the 3 brand accents (fageda, violeta, lava)
+           and the 3 volcanic ridges below. Hovering any phrase pauses all rows and switches others to wireframe outlines. -->
+      <div data-marquee class="marquee relative overflow-x-clip border-y border-ink bg-white">
+        {marqueeRows.map((row) => {
+          const Tag = row.isHeading ? 'h1' : 'div';
+          return (
+            <div class:list={['marquee-row', row.bgClass]}>
+              <div class:list={['marquee-track flex w-max items-center', row.trackClass]}>
+                <Tag class="marquee-group m-0 flex shrink-0 items-center font-display text-[clamp(44px,6.6vw,98px)] leading-[1.02] font-bold tracking-[-0.045em]">
+                  {row.items.map((item) => (
+                    <span class="marquee-unit inline-flex shrink-0 items-center">
+                      <a
+                        href={item.href}
+                        style={`--accent:${row.accent}`}
+                        class="marquee-item group/m relative inline-flex items-baseline py-5 text-ink no-underline sm:py-6"
+                      >
+                        <span aria-hidden="true" class="marquee-tag pointer-events-none absolute top-1.5 left-0 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0 transition-[opacity,transform] duration-200">{item.tag} →</span>
+                        <span class="marquee-text transition-[color,opacity,transform] duration-250">{item.text}</span>
+                        <span aria-hidden="true" class="marquee-dot" style={`color:${row.accent}`}>.</span>
+                      </a>
+                      <span aria-hidden="true" class="marquee-sep mx-6 inline-flex items-center gap-2 sm:mx-10">
+                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
+                        <span class="marquee-pad h-3.5 w-3.5 border-2 bg-paper transition-colors duration-200" style={`border-color:${row.accent}; --accent:${row.accent}`}></span>
+                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
+                      </span>
+                    </span>
+                  ))}
+                </Tag>
+                <div aria-hidden="true" class="marquee-group marquee-clone flex shrink-0 items-center font-display text-[clamp(44px,6.6vw,98px)] leading-[1.02] font-bold tracking-[-0.045em]">
+                  {row.items.map((item) => (
+                    <span class="marquee-unit inline-flex shrink-0 items-center">
+                      <a
+                        href={item.href}
+                        tabindex="-1"
+                        style={`--accent:${row.accent}`}
+                        class="marquee-item group/m relative inline-flex items-baseline py-5 text-ink no-underline sm:py-6"
+                      >
+                        <span class="marquee-tag pointer-events-none absolute top-1.5 left-0 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0 transition-[opacity,transform] duration-200">{item.tag} →</span>
+                        <span class="marquee-text transition-[color,opacity,transform] duration-250">{item.text}</span>
+                        <span class="marquee-dot" style={`color:${row.accent}`}>.</span>
+                      </a>
+                      <span class="marquee-sep mx-6 inline-flex items-center gap-2 sm:mx-10">
+                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
+                        <span class="marquee-pad h-3.5 w-3.5 border-2 bg-paper transition-colors duration-200" style={`border-color:${row.accent}; --accent:${row.accent}`}></span>
+                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="mx-auto max-w-[1200px] px-6 pt-10">
+        <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+          <p class="max-w-[640px] text-lg leading-relaxed text-graphite [&_strong]:font-medium [&_strong]:text-ink" set:html={t.hero.intro} />
           <div class="flex flex-wrap gap-3">
             <a href="#contacte" class="btn-tactile group flex min-h-[52px] items-center gap-2 bg-ink px-7 text-[15px] font-medium text-paper hover:bg-fageda hover:text-ink">
               <span>{t.hero.ctaContact}</span>
@@ -243,14 +327,6 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
             <a href="#experiencia" class="btn-tactile flex min-h-[52px] items-center border border-ink px-7 text-[15px] font-medium hover:bg-ink hover:text-paper">{t.hero.ctaCv}</a>
           </div>
         </div>
-        <dl class="m-0 flex-[0_1_330px] border-t border-ink text-[15px]">
-          {t.hero.facts.map(([k, v]) => (
-            <div class="grid grid-cols-[120px_1fr] border-b border-line py-2.5">
-              <dt class="text-graphite">{k}</dt><dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
 
       <!-- The brand relief: three volcanic ridges of la Garrotxa that become circuit traces and end in
            pads. Each pad is a way into the page; cybernetic pulse spheres ride each trace in varying rhythms. -->
@@ -346,6 +422,7 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
           <li class="md:absolute md:top-[81.2%] md:right-[6%] md:-translate-y-full"><a data-trace="3" class="r3 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-lava" href="#utilitats">{t.relief.apps}<span aria-hidden="true" class="hidden text-lava-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
         </ul>
       </nav>
+      </div>
     </section>
 
     <section id="gestio" aria-labelledby="gestio-titol" class="reveal-up mx-auto flex max-w-[1200px] flex-col gap-14 px-6 pt-24 pb-24">
@@ -714,6 +791,99 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
   </main>
 
   <style>
+    /* Editorial hero marquee: seamless infinite ticker + wireframe spotlight on hover. */
+    @keyframes marquee-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .marquee-track-1 {
+        animation: marquee-scroll 36s linear infinite;
+        will-change: transform;
+      }
+      .marquee-track-2 {
+        animation: marquee-scroll 42s linear infinite reverse;
+        will-change: transform;
+      }
+      .marquee-track-3 {
+        animation: marquee-scroll 32s linear infinite;
+        will-change: transform;
+      }
+      .marquee:hover .marquee-track,
+      .marquee:focus-within .marquee-track,
+      .marquee[data-paused="true"] .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-clone {
+        display: none;
+      }
+      .marquee-track {
+        width: auto;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+      .marquee-group {
+        flex-wrap: wrap;
+        gap: 0.25rem 0;
+      }
+      .marquee-item {
+        padding-block: 0.5rem;
+      }
+    }
+
+    .marquee-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.9rem;
+      height: 6px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .marquee-item:hover::after,
+    .marquee-item:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .marquee-item:hover .marquee-tag,
+    .marquee-item:focus-visible .marquee-tag {
+      opacity: 1;
+      color: var(--color-ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .marquee-item:hover .marquee-text,
+      .marquee-item:focus-visible .marquee-text {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Spotlight effect: hovering any phrase shifts all other phrases into architectural wireframe outline. */
+    .marquee:has(.marquee-item:hover, .marquee-item:focus-visible)
+      .marquee-item:not(:hover):not(:focus-visible) .marquee-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--color-ink);
+      opacity: 0.3;
+    }
+    .marquee:has(.marquee-item:hover, .marquee-item:focus-visible)
+      .marquee-item:not(:hover):not(:focus-visible) .marquee-dot {
+      opacity: 0.35;
+    }
+
+    /* Fill the neighboring PCB pad with the hovered phrase's corporate accent color. */
+    .marquee-unit:has(.marquee-item:hover, .marquee-item:focus-visible) .marquee-pad {
+      background-color: var(--accent);
+    }
+
     /* Hero relief: thin ink traces that draw in once, light up on hover, and fire signal pulses. */
     .relief {
       --px: 0;
@@ -892,6 +1062,40 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
   </ContactFooter>
 
   <script>
+    // Hero marquee Pause/Play control (WCAG 2.2.2) + pause automatically when offscreen.
+    const marquee = document.querySelector<HTMLElement>('[data-marquee]');
+    const marqueeToggle = document.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+    if (marquee && marqueeToggle) {
+      const pauseIcon = marqueeToggle.querySelector<SVGElement>('[data-marquee-pause]');
+      const playIcon = marqueeToggle.querySelector<SVGElement>('[data-marquee-play]');
+      let userPaused = false;
+      let marqueeVisible = true;
+
+      const syncMarquee = () => {
+        marquee.dataset.paused = String(userPaused || !marqueeVisible);
+      };
+
+      marqueeToggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        marqueeToggle.setAttribute(
+          'aria-label',
+          userPaused ? (marqueeToggle.dataset.labelPlay ?? '') : (marqueeToggle.dataset.labelPause ?? '')
+        );
+        pauseIcon?.classList.toggle('hidden', userPaused);
+        playIcon?.classList.toggle('hidden', !userPaused);
+        syncMarquee();
+      });
+
+      const mio = new IntersectionObserver(
+        (entries) => {
+          marqueeVisible = entries.some((e) => e.isIntersecting);
+          syncMarquee();
+        },
+        { threshold: 0.01 }
+      );
+      mio.observe(marquee);
+    }
+
     const glosaDays = document.querySelector('[data-glosa-days]');
     if (glosaDays) {
       const ms = new Date('2026-11-21T16:30:00+01:00').getTime() - Date.now();
