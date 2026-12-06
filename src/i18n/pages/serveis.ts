@@ -37,7 +37,7 @@ const ca = {
     /** Key facts next to the intro: [label, value]. */
     facts: [
       ['On', 'Maià de Montcal'],
-      ['Zona', 'Olot i la Garrotxa'],
+      ['Abast', 'Presencial i online (Catalunya i Espanya)'],
       ['Per a', 'Pimes i autònoms'],
       ['Experiència', 'Més de 15 anys'],
       ['Idiomes', 'Català, castellà, anglès'],
@@ -125,13 +125,10 @@ const ca = {
     ],
   },
 
-  // Nearby: where and with what
+  // Nearby & remote work
   nearby: {
-    title: 'Un programador a prop',
-    text: 'Tant si necessiteu un <strong>programador web a Olot</strong> o a qualsevol municipi de la Garrotxa, com si cerqueu un consultor tecnològic extern de confiança per a la vostra empresa, puc ajudar-vos a digitalitzar processos, crear o millorar la vostra presència digital i prendre les millors decisions tecnològiques.',
-    whereTitle: 'On treballo',
-    areas: ['Olot', 'la Garrotxa', 'el Ripollès', 'la Selva', 'Girona', 'Catalunya'],
-    stackTitle: 'Amb què treballo',
+    title: 'A prop vostre, presencial o en línia',
+    text: "Tant si necessiteu un <strong>programador web a Olot</strong> o a la Garrotxa per veure'ns en persona, com si preferiu treballar <strong>100% online des de qualsevol punt de Catalunya o Espanya</strong>, puc acompanyar-vos com a consultor tecnològic extern de confiança: digitalitzant processos, millorant la vostra presència digital i ajudant-vos a prendre bones decisions tecnològiques sense complicacions.",
   },
 
   // Contact footer
@@ -170,7 +167,7 @@ const es: ServeisText = {
     ctaServices: 'Ver los servicios',
     facts: [
       ['Dónde', 'Maià de Montcal'],
-      ['Zona', 'Olot y la Garrotxa'],
+      ['Alcance', 'Presencial y online (Cataluña y España)'],
       ['Para', 'Pymes y autónomos'],
       ['Experiencia', 'Más de 15 años'],
       ['Idiomas', 'Catalán, castellano, inglés'],
@@ -257,11 +254,8 @@ const es: ServeisText = {
   },
 
   nearby: {
-    title: 'Un programador cerca',
-    text: 'Tanto si necesitáis un <strong>programador web en Olot</strong> o en cualquier municipio de la Garrotxa como si buscáis un consultor tecnológico externo de confianza para vuestra empresa, puedo ayudaros a digitalizar procesos, crear o mejorar vuestra presencia digital y tomar las mejores decisiones tecnológicas.',
-    whereTitle: 'Dónde trabajo',
-    areas: ['Olot', 'la Garrotxa', 'el Ripollès', 'la Selva', 'Girona', 'Cataluña'],
-    stackTitle: 'Con qué trabajo',
+    title: 'Cerca de vosotros, presencial u online',
+    text: 'Tanto si necesitáis un <strong>programador web en Olot</strong> o en la Garrotxa para vernos en persona, como si preferís trabajar <strong>100% online desde cualquier punto de Cataluña o España</strong>, puedo acompañaros como consultor tecnológico externo de confianza: digitalizando procesos, mejorando vuestra presencia digital y ayudándoos a tomar buenas decisiones tecnológicas sin complicaciones.',
   },
 
   contact: {
@@ -297,7 +291,7 @@ const en: ServeisText = {
     ctaServices: 'See the services',
     facts: [
       ['Where', 'Maià de Montcal'],
-      ['Area', 'Olot and la Garrotxa'],
+      ['Coverage', 'In person & online (Catalonia and Spain)'],
       ['For', 'Small businesses and freelancers'],
       ['Experience', 'Over 15 years'],
       ['Languages', 'Catalan, Spanish, English'],
@@ -384,11 +378,8 @@ const en: ServeisText = {
   },
 
   nearby: {
-    title: 'A developer nearby',
-    text: 'Whether you need a <strong>web developer in Olot</strong> or anywhere else in la Garrotxa, or you are looking for a trusted outside technology consultant for your business, I can help you digitalize processes, build or improve your online presence and make the best technology decisions.',
-    whereTitle: 'Where I work',
-    areas: ['Olot', 'la Garrotxa', 'el Ripollès', 'la Selva', 'Girona', 'Catalonia'],
-    stackTitle: 'What I work with',
+    title: 'Nearby in person, or 100% online',
+    text: 'Whether you need a <strong>web developer in Olot</strong> or la Garrotxa to meet in person, or prefer to work <strong>100% online from anywhere in Catalonia or Spain</strong>, I can support you as a trusted outside technology consultant: digitalizing processes, improving your online presence and helping you make sound technology decisions without friction.',
   },
 
   contact: {

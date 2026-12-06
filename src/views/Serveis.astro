@@ -29,7 +29,6 @@ const caseAccents = ['#1db037', '#ca4dfa', '#d07b18'];
 const cases = t.cases.items.map((c, i) => ({ ...c, accent: caseAccents[i % caseAccents.length] }));
 
 const pageUrl = `${site}${canonicalPath(localePath(lang, '/serveis'))}`;
-const stack = ['PHP', 'JavaScript', 'TypeScript', 'Vue.js', 'MySQL'];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -71,10 +70,9 @@ const jsonLd = {
       "areaServed": [
         { "@type": "AdministrativeArea", "name": "la Garrotxa" },
         { "@type": "City", "name": "Olot" },
-        { "@type": "AdministrativeArea", "name": "el Ripollès" },
-        { "@type": "AdministrativeArea", "name": "la Selva" },
         { "@type": "AdministrativeArea", "name": "Girona" },
-        { "@type": "AdministrativeArea", "name": "Catalunya" }
+        { "@type": "AdministrativeArea", "name": "Catalunya" },
+        { "@type": "Country", "name": "Spain" }
       ],
       "knowsAbout": [
         ...t.meta.knowsAboutBefore,
@@ -217,23 +215,9 @@ const jsonLd = {
     </section>
 
     <section class="border-t border-ink bg-paper">
-      <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 pt-20 pb-24">
-        <div class="grid gap-x-16 gap-y-10 md:grid-cols-[2fr_1fr]">
-          <div class="flex min-w-0 flex-col gap-5">
-            <h2 data-h2-read="lava" class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.nearby.title}</h2>
-            <p class="max-w-[640px] text-[17px] leading-relaxed text-graphite [&_strong]:font-medium [&_strong]:text-ink" set:html={t.nearby.text} />
-          </div>
-          <div class="flex flex-col gap-4">
-            <h3 class="text-[15px] text-graphite">{t.nearby.whereTitle}</h3>
-            <ul class="flex flex-wrap gap-2 text-[15px]">
-              {t.nearby.areas.map((a) => <li class="border border-ink px-3 py-1.5">{a}</li>)}
-            </ul>
-            <h3 class="mt-4 text-[15px] text-graphite">{t.nearby.stackTitle}</h3>
-            <ul class="flex flex-wrap gap-2 font-mono text-sm">
-              {stack.map((s) => <li class="border border-ink px-3 py-1.5">{s}</li>)}
-            </ul>
-          </div>
-        </div>
+      <div class="mx-auto flex max-w-[1200px] flex-col gap-5 px-6 pt-20 pb-24">
+        <h2 data-h2-read="lava" class="w-full font-display text-[clamp(34px,4.4vw,60px)] leading-[1.02] font-medium tracking-[-0.03em]">{t.nearby.title}</h2>
+        <p class="w-full text-[17px] leading-relaxed text-graphite [&_strong]:font-medium [&_strong]:text-ink" set:html={t.nearby.text} />
       </div>
     </section>
   </main>
