@@ -7,9 +7,9 @@ import type { Lang } from '../index';
 const ca = {
   // <head>
   meta: {
-    title: 'Combat de Glosa i Corrandes de Tortellà · Gerard Fortea',
+    title: 'Combat de Glosa de Tortellà — web i panell · Gerard Fortea',
     description:
-      'Web del Combat de Glosa i Corrandes de Tortellà: programa, reserves del dinar, inscripció de glosadors i un panell per gestionar-ho tot.',
+      'Web del Combat de Glosa de Tortellà: programa, reserves del dinar, inscripció de glosadors i un panell per canviar-ho tot sense tocar codi.',
     ldName: 'Web del Combat de Glosa i Corrandes de Tortellà',
     ldDescription: 'Landing i panell de gestió del Combat de Glosa de Tortellà.',
   },
@@ -94,9 +94,9 @@ export type GlosaText = typeof ca;
 
 const es: GlosaText = {
   meta: {
-    title: 'Combat de Glosa i Corrandes de Tortellà · Gerard Fortea',
+    title: 'Combat de Glosa de Tortellà — web y panel · Gerard Fortea',
     description:
-      'Web del Combat de Glosa i Corrandes de Tortellà: programa, reservas de la comida, inscripción de glosadores y un panel para gestionarlo todo. La web está en catalán.',
+      'Web del Combat de Glosa de Tortellà: programa, reservas de comida, inscripción de glosadores y un panel para gestionarlo todo sin tocar código.',
     ldName: 'Web del Combat de Glosa i Corrandes de Tortellà',
     ldDescription: 'Página de presentación y panel de gestión del Combat de Glosa de Tortellà.',
   },
@@ -173,9 +173,9 @@ const es: GlosaText = {
 
 const en: GlosaText = {
   meta: {
-    title: 'Combat de Glosa i Corrandes de Tortellà · Gerard Fortea',
+    title: 'Combat de Glosa de Tortellà — web & panel · Gerard Fortea',
     description:
-      'Website of the Combat de Glosa i Corrandes de Tortellà: schedule, lunch bookings, signup for glosa singers and an admin panel to manage it all. The site is in Catalan.',
+      'Website for the Combat de Glosa in Tortellà: schedule, lunch bookings, performer sign-up and a dashboard for the team to update everything easily.',
     ldName: 'Website of the Combat de Glosa i Corrandes de Tortellà',
     ldDescription: 'Landing page and admin panel for the Combat de Glosa in Tortellà.',
   },

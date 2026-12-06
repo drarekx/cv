@@ -1,0 +1,124 @@
+---
+/** /apps: dedicated page for free web utilities and personal Mac/desktop apps.
+ *  Texts: src/i18n/pages/apps.ts. Routes: src/pages/apps.astro, src/pages/es/apps.astro, src/pages/en/apps.astro. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import spaceGroteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/space-grotesk';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import ContactFooter from '../components/site/ContactFooter.astro';
+import BrandSymbol from '../components/site/BrandSymbol.astro';
+import ProjectList from '../components/site/ProjectList.astro';
+import { project } from '../data/projects';
+import { canonicalPath, localePath, localizeLinks, site, type Lang } from '../i18n';
+import { appsPage } from '../i18n/pages/apps';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = appsPage[lang];
+const href = (path: string) => localePath(lang, path);
+
+const utilities = [
+  { href: href('/sepa-generator'), name: 'sepa-gen', version: 'web', swatch: '#a6f36b', text: project('sepa-generator').summary[lang] },
+  { href: href('/xml-viewer'), name: 'XML Viewer', version: 'web', swatch: '#0ea5e9', text: project('xml-viewer').summary[lang] },
+];
+
+const openSource = [
+  { href: href('/canconers'), name: 'Cançoners', version: project('canconers').version, swatch: '#1db037', text: project('canconers').summary[lang] },
+  { href: href('/clientitos'), name: 'Clientitos', version: 'Node.js', swatch: '#b08d57', text: project('clientitos').summary[lang] },
+  { href: href('/chordy'), name: 'Chordy', version: project('chordy').version, swatch: '#5c8cff', text: project('chordy').summary[lang] },
+  { href: href('/ledly'), name: 'Ledly', version: project('ledly').version, swatch: '#38a8ff', text: project('ledly').summary[lang] },
+  { href: href('/wallpy'), name: 'Wallpy', version: project('wallpy').version, swatch: '#f2a65a', text: project('wallpy').summary[lang] },
+  { href: href('/atajoly'), name: 'Atajoly', version: project('atajoly').version, swatch: '#ff6a3d', text: project('atajoly').summary[lang] },
+  { href: href('/terminaly'), name: 'Terminaly', version: project('terminaly').version, swatch: '#6fdd8b', text: project('terminaly').summary[lang] },
+];
+
+const pageUrl = `${site}${canonicalPath(localePath(lang, '/apps'))}`;
+const allItems = [...utilities, ...openSource];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${pageUrl}#coleccio`,
+  url: pageUrl,
+  name: t.meta.collectionName,
+  description: t.meta.description,
+  inLanguage: lang,
+  author: { '@id': `${site}/#gerard` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: allItems.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      url: new URL(item.href, site).href,
+    })),
+  },
+};
+---
+<BaseLayout
+  lang={lang}
+  title={t.meta.title}
+  description={t.meta.description}
+  bodyClass="bg-paper font-display text-ink antialiased"
+>
+  <Fragment slot="head">
+    <link rel="preload" href={spaceGroteskLatin} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <SiteHeader lang={lang} current="apps" />
+
+  <main id="main" tabindex="-1" class="outline-none">
+    <section class="relative overflow-hidden border-b border-line">
+      <BrandSymbol class="pointer-events-none absolute -right-24 bottom-[-6%] h-auto w-[min(900px,90vw)] text-line max-md:hidden" stroke={0.8} />
+      <div class="relative mx-auto flex max-w-[1200px] flex-wrap items-end gap-x-16 gap-y-12 px-6 pt-20 pb-20">
+        <div class="flex min-w-0 flex-[1_1_600px] flex-col gap-7">
+          <p class="text-xl tracking-[-0.01em] text-graphite">{t.hero.kicker}</p>
+          <h1 class="font-display text-[clamp(44px,6.8vw,96px)] leading-[0.94] font-medium tracking-[-0.04em]">
+            {t.hero.title}
+          </h1>
+          <p class="max-w-[640px] text-lg leading-relaxed text-graphite">
+            {t.hero.intro}
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#utilitats" class="btn-tactile group flex min-h-[52px] items-center gap-2 bg-ink px-7 text-[15px] font-medium text-paper hover:bg-fageda hover:text-ink">
+              <span>{t.hero.ctaUtilities}</span>
+              <span aria-hidden="true" class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1">→</span>
+            </a>
+            <a href="#apps" class="btn-tactile flex min-h-[52px] items-center border border-ink px-7 text-[15px] font-medium hover:bg-ink hover:text-paper">{t.hero.ctaApps}</a>
+          </div>
+        </div>
+        <dl class="m-0 flex-[0_1_350px] border-t border-ink text-[15px]">
+          {t.hero.facts.map(([k, v]) => (
+            <div class="grid grid-cols-[132px_1fr] gap-2 border-b border-line py-2.5">
+              <dt class="text-graphite">{k}</dt><dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="utilitats" aria-labelledby="utilitats-titol" class="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 pt-20 pb-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2">
+        <h2 id="utilitats-titol" data-h2-read="lava" class="font-display text-[clamp(28px,3.4vw,42px)] leading-[1.05] font-medium tracking-[-0.025em]">{t.utilities.title}</h2>
+        <p class="max-w-[480px] text-[15px] text-graphite">{t.utilities.text}</p>
+      </div>
+      <ProjectList items={utilities} />
+    </section>
+
+    <section id="apps" aria-labelledby="apps-titol" class="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 pb-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2">
+        <h2 id="apps-titol" data-h2-read="fageda" class="font-display text-[clamp(28px,3.4vw,42px)] leading-[1.05] font-medium tracking-[-0.025em]">{t.apps.title}</h2>
+        <p class="max-w-[480px] text-[15px] text-graphite">{t.apps.text}</p>
+      </div>
+      <ProjectList items={openSource} />
+    </section>
+
+    <ContactFooter lang={lang} title={t.contact.title} voice="tu">
+      <p class="max-w-[520px] leading-relaxed text-graphite [&_a]:text-ink [&_a]:underline [&_a]:decoration-fageda [&_a]:underline-offset-4" set:html={localizeLinks(lang, t.contact.text)} />
+    </ContactFooter>
+  </main>
+</BaseLayout>

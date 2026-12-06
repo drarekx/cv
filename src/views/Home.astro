@@ -11,7 +11,6 @@ import '@fontsource/caveat/700.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import ContactFooter from '../components/site/ContactFooter.astro';
 import BrandSymbol from '../components/site/BrandSymbol.astro';
-import ProjectList from '../components/site/ProjectList.astro';
 import { project } from '../data/projects';
 import { canonicalPath, langs, localePath, localizeLinks, site, type Lang } from '../i18n';
 import { home } from '../i18n/pages/home';
@@ -192,31 +191,15 @@ const jsonLd = {
   ],
 };
 
-/** Free web utilities, shown as a compact list above the apps. Add new ones here. */
-const utilities = [
-  { href: href('/sepa-generator'), name: 'sepa-gen', version: 'web', swatch: '#a6f36b', text: project('sepa-generator').summary[lang] },
-  { href: href('/xml-viewer'), name: 'XML Viewer', version: 'web', swatch: '#0ea5e9', text: project('xml-viewer').summary[lang] },
-];
-
-/** Apps and tools, shown as a compact list under the utilities. Add new ones here. */
-const openSource = [
-  { href: href('/clientitos'), name: 'Clientitos', version: 'Node.js', swatch: '#b08d57', text: project('clientitos').summary[lang] },
-  { href: href('/chordy'), name: 'Chordy', version: project('chordy').version, swatch: '#5c8cff', text: project('chordy').summary[lang] },
-  { href: href('/ledly'), name: 'Ledly', version: project('ledly').version, swatch: '#38a8ff', text: project('ledly').summary[lang] },
-  { href: href('/wallpy'), name: 'Wallpy', version: project('wallpy').version, swatch: '#f2a65a', text: project('wallpy').summary[lang] },
-  { href: href('/atajoly'), name: 'Atajoly', version: project('atajoly').version, swatch: '#ff6a3d', text: project('atajoly').summary[lang] },
-  { href: href('/terminaly'), name: 'Terminaly', version: project('terminaly').version, swatch: '#6fdd8b', text: project('terminaly').summary[lang] },
-];
-
 const marqueeItems = t.hero.marquee.map((item) => ({
   ...item,
   href: item.href.startsWith('/') ? href(item.href) : item.href,
 }));
 /** Three rows matching the three corporate accents & the three volcanic ridges directly below. */
 const marqueeRows = [
-  { items: marqueeItems.slice(0, 3), accent: 'var(--color-fageda)', trackClass: 'marquee-track-1', bgClass: 'bg-white', isHeading: true },
-  { items: marqueeItems.slice(3, 6), accent: 'var(--color-violeta)', trackClass: 'marquee-track-2', bgClass: 'bg-paper/75 border-t border-line', isHeading: false },
-  { items: marqueeItems.slice(6, 9), accent: 'var(--color-lava)', trackClass: 'marquee-track-3', bgClass: 'bg-white border-t border-line', isHeading: false },
+  { items: marqueeItems.slice(0, 3), accent: 'var(--color-fageda)', trackClass: 'marquee-track-1', bgClass: 'bg-white', hasH1: true },
+  { items: marqueeItems.slice(3, 6), accent: 'var(--color-violeta)', trackClass: 'marquee-track-2', bgClass: 'bg-paper/75 border-t border-line', hasH1: false },
+  { items: marqueeItems.slice(6, 9), accent: 'var(--color-lava)', trackClass: 'marquee-track-3', bgClass: 'bg-white border-t border-line', hasH1: false },
 ];
 
 const cardClass = 'card-lift group flex flex-col border border-ink bg-white text-ink no-underline';
@@ -238,82 +221,192 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
   <SiteHeader lang={lang} current="home" />
 
   <main id="main" tabindex="-1" class="outline-none">
-    <section id="inici" class="pt-12 pb-10 sm:pt-14">
-      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6 pb-5">
-        <p class="font-display text-lg tracking-[-0.01em] text-graphite sm:text-xl">{t.hero.kicker}</p>
-        <button
-          type="button"
-          data-marquee-toggle
-          data-label-pause={t.hero.pauseMarquee}
-          data-label-play={t.hero.playMarquee}
-          aria-label={t.hero.pauseMarquee}
-          class="hidden motion-safe:inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center text-graphite/70 transition-colors duration-200 hover:text-ink"
-        >
-          <span class="flex h-7 w-7 items-center justify-center border border-line bg-white">
-            <svg data-marquee-pause viewBox="0 0 12 12" fill="currentColor" class="h-2.5 w-2.5" aria-hidden="true">
-              <rect x="2" y="1.5" width="2.5" height="9"></rect>
-              <rect x="7.5" y="1.5" width="2.5" height="9"></rect>
-            </svg>
-            <svg data-marquee-play viewBox="0 0 12 12" fill="currentColor" class="hidden h-2.5 w-2.5" aria-hidden="true">
-              <path d="M2.5 1.5 10.5 6 2.5 10.5Z"></path>
-            </svg>
-          </span>
-        </button>
+    <section id="inici" class="pb-10">
+      <div class="mx-auto max-w-[1200px] px-6 pt-8 pb-8 sm:pt-10 sm:pb-10">
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <p class="font-display text-lg font-medium tracking-[-0.015em] text-ink sm:text-xl">
+            {t.hero.kicker}
+          </p>
+          <button
+            type="button"
+            data-marquee-toggle
+            data-label-pause={t.hero.pauseMarquee}
+            data-label-play={t.hero.playMarquee}
+            aria-label={t.hero.pauseMarquee}
+            class="hidden motion-safe:inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center text-graphite/60 transition-colors duration-200 hover:text-ink"
+          >
+            <span class="flex h-6 w-6 items-center justify-center border border-line bg-paper/90">
+              <svg data-marquee-pause viewBox="0 0 12 12" fill="currentColor" class="h-2.5 w-2.5" aria-hidden="true">
+                <rect x="2" y="1.5" width="2.5" height="9"></rect>
+                <rect x="7.5" y="1.5" width="2.5" height="9"></rect>
+              </svg>
+              <svg data-marquee-play viewBox="0 0 12 12" fill="currentColor" class="hidden h-2.5 w-2.5" aria-hidden="true">
+                <path d="M2.5 1.5 10.5 6 2.5 10.5Z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- The brand relief: three volcanic ridges of la Garrotxa that become circuit traces and end in
+             pads. Each pad is a way into the page; cybernetic pulse spheres ride each trace in varying rhythms. -->
+        <nav aria-label={t.relief.label} data-relief class="relief relative mt-2 md:-mt-10">
+          <svg class="block h-auto w-full overflow-visible" viewBox="0 0 1200 320" fill="none" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <defs>
+              <radialGradient id="orb-glow-1">
+                <stop offset="0%" stop-color="#1db037" stop-opacity="0.7" />
+                <stop offset="55%" stop-color="#1db037" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#1db037" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="orb-glow-2">
+                <stop offset="0%" stop-color="#ca4dfa" stop-opacity="0.7" />
+                <stop offset="55%" stop-color="#ca4dfa" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#ca4dfa" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="orb-glow-3">
+                <stop offset="0%" stop-color="#d07b18" stop-opacity="0.75" />
+                <stop offset="55%" stop-color="#d07b18" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#d07b18" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <g class="ridge ridge-1" data-ridge="1">
+              <path class="trace t1" pathLength="1" d="M0 300 L 90 250 L 170 160 L 205 118 L 222 134 L 240 116 L 300 186 L 340 200 H 700 L 780 120 H 1150"></path>
+              <path class="trail trail-1" pathLength="1" d="M0 300 L 90 250 L 170 160 L 205 118 L 222 134 L 240 116 L 300 186 L 340 200 H 700 L 780 120 H 1150"></path>
+              <rect class="pad-ring pad-ring-1" x="1150" y="112" width="16" height="16"></rect>
+              <rect class="pad t1" data-pad-target=".r1" x="1150" y="112" width="16" height="16"></rect>
+              <g class="orb-echo orb-echo-1" opacity="0">
+                <circle r="8.5" fill="url(#orb-glow-1)" opacity="0.65"></circle>
+                <circle r="2.8" fill="#1db037"></circle>
+              </g>
+              <g class="orb orb-1" opacity="0">
+                <circle r="13.5" fill="url(#orb-glow-1)"></circle>
+                <circle r="4.5" fill="#1db037"></circle>
+                <circle r="1.7" fill="#f7f7f4" opacity="0.95"></circle>
+              </g>
+            </g>
+
+            <g class="ridge ridge-2" data-ridge="2">
+              <path class="trace t2" pathLength="1" d="M300 300 L 380 252 L 420 222 L 432 214 L 444 222 L 470 236 L 520 262 H 800 L 872 190 H 1150"></path>
+              <path class="trail trail-2" pathLength="1" d="M300 300 L 380 252 L 420 222 L 432 214 L 444 222 L 470 236 L 520 262 H 800 L 872 190 H 1150"></path>
+              <rect class="pad-ring pad-ring-2" x="1150" y="182" width="16" height="16"></rect>
+              <rect class="pad t2" data-pad-target=".r2" x="1150" y="182" width="16" height="16"></rect>
+              <g class="orb-echo orb-echo-2" opacity="0">
+                <circle r="8.5" fill="url(#orb-glow-2)" opacity="0.65"></circle>
+                <circle r="2.8" fill="#ca4dfa"></circle>
+              </g>
+              <g class="orb orb-2" opacity="0">
+                <circle r="13.5" fill="url(#orb-glow-2)"></circle>
+                <circle r="4.5" fill="#ca4dfa"></circle>
+                <circle r="1.7" fill="#f7f7f4" opacity="0.95"></circle>
+              </g>
+            </g>
+
+            <g class="ridge ridge-3" data-ridge="3">
+              <path class="trace t3" pathLength="1" d="M0 300 H 900 L 940 260 H 1150"></path>
+              <path class="trail trail-3" pathLength="1" d="M0 300 H 900 L 940 260 H 1150"></path>
+              <rect class="pad-ring pad-ring-3" x="1150" y="252" width="16" height="16"></rect>
+              <rect class="pad t3" data-pad-target=".r3" x="1150" y="252" width="16" height="16"></rect>
+              <g class="orb-echo orb-echo-3" opacity="0">
+                <circle r="8.5" fill="url(#orb-glow-3)" opacity="0.65"></circle>
+                <circle r="2.8" fill="#d07b18"></circle>
+              </g>
+              <g class="orb orb-3" opacity="0">
+                <circle r="13.5" fill="url(#orb-glow-3)"></circle>
+                <circle r="4.5" fill="#d07b18"></circle>
+                <circle r="1.7" fill="#f7f7f4" opacity="0.95"></circle>
+              </g>
+            </g>
+          </svg>
+          <button
+            type="button"
+            data-relief-toggle
+            data-label-pause={t.relief.pausePulses}
+            data-label-play={t.relief.playPulses}
+            aria-label={t.relief.pausePulses}
+            class="relief-toggle hidden motion-safe:inline-flex md:absolute md:top-14 md:left-0 min-h-11 min-w-11 cursor-pointer items-center justify-center text-graphite/60 transition-colors duration-200 hover:text-ink"
+          >
+            <span class="flex h-6 w-6 items-center justify-center border border-line bg-paper/90">
+              <svg data-icon-pause viewBox="0 0 12 12" fill="currentColor" class="h-2.5 w-2.5" aria-hidden="true">
+                <rect x="2" y="1.5" width="2.5" height="9"></rect>
+                <rect x="7.5" y="1.5" width="2.5" height="9"></rect>
+              </svg>
+              <svg data-icon-play viewBox="0 0 12 12" fill="currentColor" class="hidden h-2.5 w-2.5" aria-hidden="true">
+                <path d="M2.5 1.5 10.5 6 2.5 10.5Z"></path>
+              </svg>
+            </span>
+          </button>
+          <ul class="flex flex-col border-t border-line text-lg font-medium md:contents">
+            <li class="md:absolute md:top-[37.5%] md:right-[6%] md:-translate-y-full"><a data-trace="1" class="r1 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-fageda" href="#gestio">{t.relief.management}<span aria-hidden="true" class="hidden text-fageda-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
+            <li class="md:absolute md:top-[59.4%] md:right-[6%] md:-translate-y-full"><a data-trace="2" class="r2 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-violeta" href="#webs">{t.relief.web}<span aria-hidden="true" class="hidden text-violeta-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
+            <li class="md:absolute md:top-[81.2%] md:right-[6%] md:-translate-y-full"><a data-trace="3" class="r3 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-lava" href="#consultoria-ia">{t.relief.ai}<span aria-hidden="true" class="hidden text-lava-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
+          </ul>
+        </nav>
       </div>
 
       <!-- Full-bleed monumental 3-row counter-directional marquee echoing the 3 brand accents (fageda, violeta, lava)
-           and the 3 volcanic ridges below. Hovering any phrase pauses all rows and switches others to wireframe outlines. -->
+           and the 3 volcanic ridges above. Hovering any phrase pauses all rows and switches others to wireframe outlines. -->
       <div data-marquee class="marquee relative overflow-x-clip border-y border-ink bg-white">
-        {marqueeRows.map((row) => {
-          const Tag = row.isHeading ? 'h1' : 'div';
-          return (
-            <div class:list={['marquee-row', row.bgClass]}>
-              <div class:list={['marquee-track flex w-max items-center', row.trackClass]}>
-                <Tag class="marquee-group m-0 flex shrink-0 items-center font-display text-[clamp(44px,6.6vw,98px)] leading-[1.02] font-bold tracking-[-0.045em]">
-                  {row.items.map((item) => (
-                    <span class="marquee-unit inline-flex shrink-0 items-center">
+        {marqueeRows.map((row) => (
+          <div class:list={['marquee-row', row.bgClass]}>
+            <div class:list={['marquee-track flex w-max items-center', row.trackClass]}>
+              <div class="marquee-group flex shrink-0 items-center font-display text-[clamp(44px,6.6vw,98px)] leading-[1.02] font-bold tracking-[-0.045em]">
+                {row.items.map((item, idx) => (
+                  <span class="marquee-unit inline-flex shrink-0 items-center">
+                    {row.hasH1 && idx === 0 ? (
+                      <h1 class="m-0 inline-flex text-[length:inherit] leading-[inherit] font-[inherit] tracking-[inherit]">
+                        <a
+                          href={item.href}
+                          data-tag={item.tag}
+                          style={`--accent:${row.accent}`}
+                          class="marquee-item group/m relative inline-flex items-baseline py-5 text-ink no-underline sm:py-6"
+                        >
+                          <span class="marquee-text transition-[color,opacity,transform] duration-250">{item.text}</span>
+                          <span aria-hidden="true" class="marquee-dot" style={`color:${row.accent}`}>.</span>
+                        </a>
+                      </h1>
+                    ) : (
                       <a
                         href={item.href}
+                        data-tag={item.tag}
                         style={`--accent:${row.accent}`}
                         class="marquee-item group/m relative inline-flex items-baseline py-5 text-ink no-underline sm:py-6"
                       >
-                        <span aria-hidden="true" class="marquee-tag pointer-events-none absolute top-1.5 left-0 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0 transition-[opacity,transform] duration-200">{item.tag} →</span>
                         <span class="marquee-text transition-[color,opacity,transform] duration-250">{item.text}</span>
                         <span aria-hidden="true" class="marquee-dot" style={`color:${row.accent}`}>.</span>
                       </a>
-                      <span aria-hidden="true" class="marquee-sep mx-6 inline-flex items-center gap-2 sm:mx-10">
-                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
-                        <span class="marquee-pad h-3.5 w-3.5 border-2 bg-paper transition-colors duration-200" style={`border-color:${row.accent}; --accent:${row.accent}`}></span>
-                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
-                      </span>
+                    )}
+                    <span aria-hidden="true" class="marquee-sep mx-6 inline-flex items-center gap-2 sm:mx-10">
+                      <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
+                      <span class="marquee-pad h-3.5 w-3.5 border-2 bg-paper transition-colors duration-200" style={`border-color:${row.accent}; --accent:${row.accent}`}></span>
+                      <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
                     </span>
-                  ))}
-                </Tag>
-                <div aria-hidden="true" class="marquee-group marquee-clone flex shrink-0 items-center font-display text-[clamp(44px,6.6vw,98px)] leading-[1.02] font-bold tracking-[-0.045em]">
-                  {row.items.map((item) => (
-                    <span class="marquee-unit inline-flex shrink-0 items-center">
-                      <a
-                        href={item.href}
-                        tabindex="-1"
-                        style={`--accent:${row.accent}`}
-                        class="marquee-item group/m relative inline-flex items-baseline py-5 text-ink no-underline sm:py-6"
-                      >
-                        <span class="marquee-tag pointer-events-none absolute top-1.5 left-0 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0 transition-[opacity,transform] duration-200">{item.tag} →</span>
-                        <span class="marquee-text transition-[color,opacity,transform] duration-250">{item.text}</span>
-                        <span class="marquee-dot" style={`color:${row.accent}`}>.</span>
-                      </a>
-                      <span class="marquee-sep mx-6 inline-flex items-center gap-2 sm:mx-10">
-                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
-                        <span class="marquee-pad h-3.5 w-3.5 border-2 bg-paper transition-colors duration-200" style={`border-color:${row.accent}; --accent:${row.accent}`}></span>
-                        <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
-                      </span>
+                  </span>
+                ))}
+              </div>
+              <div aria-hidden="true" class="marquee-group marquee-clone flex shrink-0 items-center font-display text-[clamp(44px,6.6vw,98px)] leading-[1.02] font-bold tracking-[-0.045em]">
+                {row.items.map((item) => (
+                  <span class="marquee-unit inline-flex shrink-0 items-center">
+                    <a
+                      href={item.href}
+                      tabindex="-1"
+                      data-tag={item.tag}
+                      style={`--accent:${row.accent}`}
+                      class="marquee-item group/m relative inline-flex items-baseline py-5 text-ink no-underline sm:py-6"
+                    >
+                      <span class="marquee-text transition-[color,opacity,transform] duration-250">{item.text}</span>
+                      <span class="marquee-dot" style={`color:${row.accent}`}>.</span>
+                    </a>
+                    <span class="marquee-sep mx-6 inline-flex items-center gap-2 sm:mx-10">
+                      <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
+                      <span class="marquee-pad h-3.5 w-3.5 border-2 bg-paper transition-colors duration-200" style={`border-color:${row.accent}; --accent:${row.accent}`}></span>
+                      <span class="h-[2px] w-5 bg-ink/20 sm:w-8"></span>
                     </span>
-                  ))}
-                </div>
+                  </span>
+                ))}
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       <div class="mx-auto max-w-[1200px] px-6 pt-10">
@@ -327,108 +420,13 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
             <a href="#experiencia" class="btn-tactile flex min-h-[52px] items-center border border-ink px-7 text-[15px] font-medium hover:bg-ink hover:text-paper">{t.hero.ctaCv}</a>
           </div>
         </div>
-
-      <!-- The brand relief: three volcanic ridges of la Garrotxa that become circuit traces and end in
-           pads. Each pad is a way into the page; cybernetic pulse spheres ride each trace in varying rhythms. -->
-      <nav aria-label={t.relief.label} data-relief class="relief relative mt-14">
-        <svg class="block h-auto w-full overflow-visible" viewBox="0 0 1200 320" fill="none" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-          <defs>
-            <radialGradient id="orb-glow-1">
-              <stop offset="0%" stop-color="#1db037" stop-opacity="0.7" />
-              <stop offset="55%" stop-color="#1db037" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#1db037" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="orb-glow-2">
-              <stop offset="0%" stop-color="#ca4dfa" stop-opacity="0.7" />
-              <stop offset="55%" stop-color="#ca4dfa" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#ca4dfa" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="orb-glow-3">
-              <stop offset="0%" stop-color="#d07b18" stop-opacity="0.75" />
-              <stop offset="55%" stop-color="#d07b18" stop-opacity="0.24" />
-              <stop offset="100%" stop-color="#d07b18" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          <g class="ridge ridge-1" data-ridge="1">
-            <path class="trace t1" pathLength="1" d="M0 300 L 90 250 L 170 160 L 205 118 L 222 134 L 240 116 L 300 186 L 340 200 H 700 L 780 120 H 1150"></path>
-            <path class="trail trail-1" pathLength="1" d="M0 300 L 90 250 L 170 160 L 205 118 L 222 134 L 240 116 L 300 186 L 340 200 H 700 L 780 120 H 1150"></path>
-            <rect class="pad-ring pad-ring-1" x="1150" y="112" width="16" height="16"></rect>
-            <rect class="pad t1" data-pad-target=".r1" x="1150" y="112" width="16" height="16"></rect>
-            <g class="orb-echo orb-echo-1" opacity="0">
-              <circle r="8.5" fill="url(#orb-glow-1)" opacity="0.65"></circle>
-              <circle r="2.8" fill="#1db037"></circle>
-            </g>
-            <g class="orb orb-1" opacity="0">
-              <circle r="13.5" fill="url(#orb-glow-1)"></circle>
-              <circle r="4.5" fill="#1db037"></circle>
-              <circle r="1.7" fill="#f7f7f4" opacity="0.95"></circle>
-            </g>
-          </g>
-
-          <g class="ridge ridge-2" data-ridge="2">
-            <path class="trace t2" pathLength="1" d="M300 300 L 380 252 L 420 222 L 432 214 L 444 222 L 470 236 L 520 262 H 800 L 872 190 H 1150"></path>
-            <path class="trail trail-2" pathLength="1" d="M300 300 L 380 252 L 420 222 L 432 214 L 444 222 L 470 236 L 520 262 H 800 L 872 190 H 1150"></path>
-            <rect class="pad-ring pad-ring-2" x="1150" y="182" width="16" height="16"></rect>
-            <rect class="pad t2" data-pad-target=".r2" x="1150" y="182" width="16" height="16"></rect>
-            <g class="orb-echo orb-echo-2" opacity="0">
-              <circle r="8.5" fill="url(#orb-glow-2)" opacity="0.65"></circle>
-              <circle r="2.8" fill="#ca4dfa"></circle>
-            </g>
-            <g class="orb orb-2" opacity="0">
-              <circle r="13.5" fill="url(#orb-glow-2)"></circle>
-              <circle r="4.5" fill="#ca4dfa"></circle>
-              <circle r="1.7" fill="#f7f7f4" opacity="0.95"></circle>
-            </g>
-          </g>
-
-          <g class="ridge ridge-3" data-ridge="3">
-            <path class="trace t3" pathLength="1" d="M0 300 H 900 L 940 260 H 1150"></path>
-            <path class="trail trail-3" pathLength="1" d="M0 300 H 900 L 940 260 H 1150"></path>
-            <rect class="pad-ring pad-ring-3" x="1150" y="252" width="16" height="16"></rect>
-            <rect class="pad t3" data-pad-target=".r3" x="1150" y="252" width="16" height="16"></rect>
-            <g class="orb-echo orb-echo-3" opacity="0">
-              <circle r="8.5" fill="url(#orb-glow-3)" opacity="0.65"></circle>
-              <circle r="2.8" fill="#d07b18"></circle>
-            </g>
-            <g class="orb orb-3" opacity="0">
-              <circle r="13.5" fill="url(#orb-glow-3)"></circle>
-              <circle r="4.5" fill="#d07b18"></circle>
-              <circle r="1.7" fill="#f7f7f4" opacity="0.95"></circle>
-            </g>
-          </g>
-        </svg>
-        <button
-          type="button"
-          data-relief-toggle
-          data-label-pause={t.relief.pausePulses}
-          data-label-play={t.relief.playPulses}
-          aria-label={t.relief.pausePulses}
-          class="relief-toggle hidden motion-safe:inline-flex md:absolute md:top-0 md:left-0 min-h-11 min-w-11 cursor-pointer items-center justify-center text-graphite/60 transition-colors duration-200 hover:text-ink"
-        >
-          <span class="flex h-6 w-6 items-center justify-center border border-line bg-paper/90">
-            <svg data-icon-pause viewBox="0 0 12 12" fill="currentColor" class="h-2.5 w-2.5" aria-hidden="true">
-              <rect x="2" y="1.5" width="2.5" height="9"></rect>
-              <rect x="7.5" y="1.5" width="2.5" height="9"></rect>
-            </svg>
-            <svg data-icon-play viewBox="0 0 12 12" fill="currentColor" class="hidden h-2.5 w-2.5" aria-hidden="true">
-              <path d="M2.5 1.5 10.5 6 2.5 10.5Z"></path>
-            </svg>
-          </span>
-        </button>
-        <ul class="flex flex-col border-t border-line text-lg font-medium md:contents">
-          <li class="md:absolute md:top-[37.5%] md:right-[6%] md:-translate-y-full"><a data-trace="1" class="r1 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-fageda" href="#gestio">{t.relief.management}<span aria-hidden="true" class="hidden text-fageda-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
-          <li class="md:absolute md:top-[59.4%] md:right-[6%] md:-translate-y-full"><a data-trace="2" class="r2 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-violeta" href="#webs">{t.relief.web}<span aria-hidden="true" class="hidden text-violeta-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
-          <li class="md:absolute md:top-[81.2%] md:right-[6%] md:-translate-y-full"><a data-trace="3" class="r3 group flex min-h-12 items-center gap-1.5 border-b border-line transition-[text-decoration-color,color] duration-200 md:min-h-0 md:border-0 md:pb-2 md:underline md:decoration-transparent md:decoration-2 md:underline-offset-[6px] hover:decoration-lava" href="#utilitats">{t.relief.apps}<span aria-hidden="true" class="hidden text-lava-deep opacity-0 transition-[opacity,transform] duration-200 md:inline-block group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0">→</span></a></li>
-        </ul>
-      </nav>
       </div>
     </section>
 
     <section id="gestio" aria-labelledby="gestio-titol" class="reveal-up mx-auto flex max-w-[1200px] flex-col gap-14 px-6 pt-24 pb-24">
       <div class="flex flex-wrap gap-x-16 gap-y-10">
         <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-          <h2 id="gestio-titol" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">
+          <h2 id="gestio-titol" data-h2-read="fageda" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">
             {t.management.title}
           </h2>
           <p class="max-w-[600px] text-lg leading-relaxed text-graphite">{t.management.text}</p>
@@ -455,7 +453,7 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
     <section id="projectes" aria-labelledby="projectes-titol" class="border-y border-ink bg-white">
       <div class="mx-auto flex max-w-[1200px] flex-col gap-12 px-6 pt-24 pb-24">
         <div class="flex flex-col gap-5">
-          <h2 id="projectes-titol" class="max-w-[16ch] font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">
+          <h2 id="projectes-titol" data-h2-read="fageda" class="max-w-[16ch] font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">
             {t.projects.title}
           </h2>
           <p class="max-w-[620px] text-lg leading-relaxed text-graphite">{t.projects.text}</p>
@@ -476,7 +474,7 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
       <div class="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div class="flex flex-col gap-5">
           <p class="text-[15px] text-graphite">{t.songbooks.kicker}</p>
-          <h2 id="canconers-titol" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">Cançoners</h2>
+          <h2 id="canconers-titol" data-h2-read="fageda" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">Cançoners</h2>
           <p class="max-w-[520px] text-lg leading-relaxed text-graphite">{t.songbooks.text}</p>
           <p class="flex flex-wrap gap-x-5 font-mono text-xs text-graphite"><span>Python, Flask, Vue 3, Pinia, Tiptap</span><span>{project('canconers').version}</span></p>
           <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -502,7 +500,7 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
 
     <section id="webs" aria-labelledby="webs-titol" class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 pt-24 pb-20">
       <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-        <h2 id="webs-titol" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">{t.web.title}</h2>
+        <h2 id="webs-titol" data-h2-read="violeta" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">{t.web.title}</h2>
         <p class="max-w-[420px] leading-relaxed text-graphite">{t.web.text}</p>
       </div>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -577,26 +575,47 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
       </div>
     </section>
 
-    <section id="utilitats" aria-labelledby="utilitats-titol" class="mx-auto flex max-w-[1200px] flex-col gap-5 px-6 pb-16">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2">
-        <h2 id="utilitats-titol" class="font-display text-2xl font-medium tracking-[-0.02em]">{t.utilities.title}</h2>
-        <p class="text-[15px] text-graphite">{t.utilities.text}</p>
+    <section id="consultoria-ia" aria-labelledby="consultoria-ia-titol" class="reveal-up mx-auto flex max-w-[1200px] flex-col gap-12 px-6 pt-8 pb-24">
+      <div class="flex flex-col gap-5">
+        <p class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-graphite">
+          <span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 bg-lava"></span>
+          <span>{t.aiConsulting.kicker}</span>
+        </p>
+        <h2 id="consultoria-ia-titol" data-h2-read="lava" class="w-full font-display text-[clamp(34px,4.4vw,58px)] leading-[1.02] font-medium tracking-[-0.03em]">
+          {t.aiConsulting.title}
+        </h2>
+        <p class="w-full text-lg leading-relaxed text-graphite">{t.aiConsulting.text}</p>
       </div>
-      <ProjectList items={utilities} />
-    </section>
 
-    <section id="apps" aria-labelledby="apps-titol" class="mx-auto flex max-w-[1200px] flex-col gap-5 px-6 pb-24">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2">
-        <h2 id="apps-titol" class="font-display text-2xl font-medium tracking-[-0.02em]">{t.apps.title}</h2>
-        <p class="text-[15px] text-graphite">{t.apps.text}</p>
+      <div class="grid gap-px border border-ink bg-ink md:grid-cols-3">
+        {t.aiConsulting.pillars.map((p, idx) => (
+          <article class="reveal-up group flex flex-col gap-4 bg-paper p-7 transition-colors duration-200 hover:bg-white sm:p-8">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-graphite tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+              <span aria-hidden="true" class="h-2 w-2 bg-lava transition-transform duration-200 motion-safe:group-hover:scale-125"></span>
+            </div>
+            <h3 class="font-display text-[22px] leading-tight font-medium tracking-[-0.02em] text-ink">{p.title}</h3>
+            <p class="text-[15px] leading-relaxed text-graphite">{p.text}</p>
+          </article>
+        ))}
       </div>
-      <ProjectList items={openSource} />
+
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <a href="#contacte" class="btn-tactile group flex min-h-[52px] items-center gap-2 bg-ink px-7 text-[15px] font-medium text-paper hover:bg-lava hover:text-ink">
+          <span>{t.aiConsulting.ctaContact}</span>
+          <span aria-hidden="true" class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1">→</span>
+        </a>
+        <a href={href('/apps')} class="group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-ink underline decoration-line decoration-2 underline-offset-[6px] transition-[text-decoration-color] duration-200 hover:decoration-lava">
+          <span>{t.aiConsulting.appsLink}</span>
+          <span aria-hidden="true" class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-1">→</span>
+        </a>
+      </div>
     </section>
 
     <section id="experiencia" aria-labelledby="experiencia-titol" class="border-t border-ink bg-white">
       <div class="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 pt-24 pb-10">
         <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <h2 id="experiencia-titol" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">{t.experience.title}</h2>
+          <h2 id="experiencia-titol" data-h2-read="fageda" class="font-display text-[clamp(34px,4.4vw,58px)] leading-[1] font-medium tracking-[-0.03em]">{t.experience.title}</h2>
           <p class="max-w-[420px] leading-relaxed text-graphite">{t.experience.text}</p>
         </div>
 
@@ -726,7 +745,7 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
       <div id="habilitats" class="mx-auto grid max-w-[1200px] gap-x-12 gap-y-10 px-6 pt-10 pb-24 md:grid-cols-[2fr_1fr_1fr]">
         <div data-skills-explorer class="flex min-w-0 flex-col gap-6">
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 class="font-display text-2xl font-medium tracking-[-0.02em]">{t.skills.title}</h2>
+            <h2 data-h2-read="violeta" class="font-display text-2xl font-medium tracking-[-0.02em]">{t.skills.title}</h2>
             <p class="text-sm text-graphite">{t.skills.hint}</p>
           </div>
           {skills.map(({ group, items }) => (
@@ -777,13 +796,13 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
           <script type="application/json" data-skills-data set:html={JSON.stringify(skillsExplorerData)} />
         </div>
         <div class="flex flex-col gap-4">
-          <h2 class="font-display text-2xl font-medium tracking-[-0.02em]">{t.education.title}</h2>
+          <h2 data-h2-read="lava" class="font-display text-2xl font-medium tracking-[-0.02em]">{t.education.title}</h2>
           {t.education.items.map(({ period, title, center }) => (
             <div class="border-t border-line pt-3 text-[15px] leading-snug">{title}, {center}<br /><span class="font-mono text-xs text-graphite">{period}</span></div>
           ))}
         </div>
         <div class="flex flex-col gap-4">
-          <h2 class="font-display text-2xl font-medium tracking-[-0.02em]">{t.languages.title}</h2>
+          <h2 data-h2-read="fageda" class="font-display text-2xl font-medium tracking-[-0.02em]">{t.languages.title}</h2>
           {t.languages.items.map(({ lang, level }) => <div class="flex justify-between border-t border-line pt-3 text-[15px]"><span>{lang}</span><span class="text-graphite">{level}</span></div>)}
         </div>
       </div>
@@ -800,15 +819,12 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
     @media (prefers-reduced-motion: no-preference) {
       .marquee-track-1 {
         animation: marquee-scroll 36s linear infinite;
-        will-change: transform;
       }
       .marquee-track-2 {
         animation: marquee-scroll 42s linear infinite reverse;
-        will-change: transform;
       }
       .marquee-track-3 {
         animation: marquee-scroll 32s linear infinite;
-        will-change: transform;
       }
       .marquee:hover .marquee-track,
       .marquee:focus-within .marquee-track,
@@ -836,6 +852,23 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
       }
     }
 
+    .marquee-item::before {
+      content: attr(data-tag) ' →';
+      position: absolute;
+      top: 0.375rem;
+      left: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
     .marquee-item::after {
       content: '';
       position: absolute;
@@ -849,15 +882,14 @@ const goClass = 'mt-2 inline-flex items-center gap-1.5 self-start text-[15px] fo
       transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
     }
 
+    .marquee-item:hover::before,
+    .marquee-item:focus-visible::before {
+      opacity: 1;
+    }
+
     .marquee-item:hover::after,
     .marquee-item:focus-visible::after {
       transform: scaleX(1);
-    }
-
-    .marquee-item:hover .marquee-tag,
-    .marquee-item:focus-visible .marquee-tag {
-      opacity: 1;
-      color: var(--color-ink);
     }
 
     @media (prefers-reduced-motion: no-preference) {

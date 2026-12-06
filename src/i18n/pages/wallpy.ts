@@ -7,7 +7,7 @@ import type { Lang } from '../index';
 
 const ca = {
   meta: {
-    title: 'Wallpy — fons de pantalla amb vídeo per a macOS · Gerard Fortea',
+    title: 'Wallpy — fons amb vídeo per a macOS · Gerard Fortea',
     description:
       'Fons de pantalla amb vídeo per al Mac: un bucle darrere les finestres que es posa en pausa quan no el mires. Biblioteca i editor de bucles.',
   },
@@ -105,7 +105,7 @@ export type WallpyText = typeof ca;
 
 const es: WallpyText = {
   meta: {
-    title: 'Wallpy — fondo de pantalla con vídeo para macOS · Gerard Fortea',
+    title: 'Wallpy — fondos con vídeo para macOS · Gerard Fortea',
     description:
       'Fondo de pantalla con vídeo para el Mac: un bucle detrás de las ventanas que se pausa cuando no lo miras. Biblioteca y editor de bucles.',
   },

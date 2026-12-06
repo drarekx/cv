@@ -34,7 +34,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const text = `# Gerard Fortea
 
-> Programador sènior fullstack a la Garrotxa (Olot, Girona) amb més de 15 anys d'experiència. Fa aplicacions de gestió a mida per a empreses, escoles i entitats, assessora pimes en tecnologia i publica apps i eines pròpies.
+> Programador sènior fullstack a la Garrotxa (Olot, Girona) amb més de 15 anys d'experiència. Desenvolupa aplicacions de gestió a mida, automatitzacions i ofereix assessorament en IA i tecnologia per a empreses, escoles i entitats.
 
 La web és en català, castellà i anglès. Treballa amb Vue, TypeScript, PHP i Laravel, i parla català, castellà i anglès.
 
@@ -46,11 +46,13 @@ La web és en català, castellà i anglès. Treballa amb Vue, TypeScript, PHP i 
 
 ## Serveis per a pimes
 
-- [Serveis](${base}/serveis): programador web freelance i consultor tecnològic per a pimes de la Garrotxa, Olot i comarques veïnes.
+- [Serveis i casos reals](${base}/serveis): programador web freelance i consultor tecnològic per a pimes de la Garrotxa, Olot i comarques veïnes.
 - Desenvolupament web a mida: aplicacions web adaptades al negoci, des de panells de gestió interna fins a plataformes per als clients.
-- Assessorament tecnològic: anàlisi de les necessitats digitals i tria de tecnologies, eines, arquitectura i proveïdors cloud.
+- Assessorament tecnològic i IA: anàlisi de necessitats digitals, integració pràctica d'intel·ligència artificial i tria d'eines, arquitectura i proveïdors cloud.
 - Manteniment i evolució: correcció d'errors, funcionalitats noves i modernització de tecnologies obsoletes en webs i aplicacions existents.
-- Digitalització de processos: automatització de fluxos de treball manuals amb solucions a mida.
+- Digitalització i automatització de processos: substitució de fulls de càlcul i fluxos manuals per solucions digitals a mida.
+- [Consultoria IA i processos](${base}/#consultoria-ia): automatització de processos amb diferents models d'IA, anàlisi i optimització de fluxos interns i selecció de les eines adequades.
+- [Tres casos reals](${base}/serveis#casos): autonomia sense tocar codi al Combat de Glosa, cartellera mòbil amb assistents d'IA al Casino de Tortellà i eines internes a mida per a pimes.
 
 ## Contacte
 
@@ -60,11 +62,15 @@ La web és en català, castellà i anglès. Treballa amb Vue, TypeScript, PHP i 
 - [GitHub](https://github.com/drarekx)
 - [LinkedIn](https://www.linkedin.com/in/gerard-fortea-a3863741/)
 
-## Apps
+## Apps i utilitats
+
+- [Catàleg complet d'apps i utilitats](${base}/apps)
+
+### Apps
 
 ${apps.join('\n')}
 
-## Utilitats
+### Utilitats
 
 ${utilities.join('\n')}
 

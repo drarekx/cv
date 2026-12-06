@@ -8,7 +8,7 @@ import type { Lang } from '../index';
 const ca = {
   // <head>
   meta: {
-    title: 'Cançoners — dissenya cançoners amb lletra i acords · Gerard Fortea',
+    title: 'Cançoners — dissenya cançoners al Mac · Gerard Fortea',
     description:
       'Cançoners: app per al Mac per dissenyar cançoners amb lletra, acords i diagrames, i imprimir-los com un llibret A5 a punt per plegar i cosir. En català.',
   },
@@ -85,7 +85,7 @@ export type CanconersText = typeof ca;
 
 const es: CanconersText = {
   meta: {
-    title: 'Cançoners — diseña cancioneros con letra y acordes · Gerard Fortea',
+    title: 'Cançoners — diseña cancioneros en Mac · Gerard Fortea',
     description:
       'Cançoners: app para Mac para diseñar cancioneros con letra, acordes y diagramas, e imprimirlos como un librito A5 listo para plegar y coser. En catalán.',
   },
@@ -152,7 +152,7 @@ const es: CanconersText = {
 
 const en: CanconersText = {
   meta: {
-    title: 'Cançoners — design songbooks with lyrics and chords · Gerard Fortea',
+    title: 'Cançoners — Mac songbook designer · Gerard Fortea',
     description:
       'Cançoners: a Mac app to design songbooks with lyrics, chords and diagrams, and print them as an A5 booklet ready to fold and stitch. The app is in Catalan.',
   },

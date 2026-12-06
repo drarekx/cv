@@ -6,9 +6,9 @@ import type { Lang } from '../index';
  */
 const ca = {
   meta: {
-    title: "XML Viewer — visor d'XML i JSON i editor de CSV · Gerard Fortea",
+    title: 'XML Viewer — visor XML, JSON i CSV · Gerard Fortea',
     description:
-      "XML Viewer: enganxa un XML o un JSON i navega'l en un arbre plegable amb cerca, XPath i JSONPath, o edita un CSV com una taula. Ràpid amb fitxers de desenes de MB i tot al navegador.",
+      "Enganxa un XML o JSON i navega'l en arbre amb cerca, XPath i JSONPath, o edita CSV com una taula. Ràpid amb fitxers grans i 100% al navegador.",
   },
   header: { open: 'Obre-la →' },
   hero: {
@@ -70,9 +70,9 @@ export type XmlViewerText = typeof ca;
 
 const es: XmlViewerText = {
   meta: {
-    title: 'XML Viewer — visor de XML y JSON y editor de CSV · Gerard Fortea',
+    title: 'XML Viewer — visor XML, JSON y CSV · Gerard Fortea',
     description:
-      'XML Viewer: pega un XML o un JSON y navégalo en un árbol plegable con búsqueda, XPath y JSONPath, o edita un CSV como una tabla. Rápido con archivos de decenas de MB y todo en el navegador.',
+      'Pega un XML o JSON y navégalo en árbol con búsqueda, XPath y JSONPath, o edita CSV en tabla. Rápido con archivos grandes y 100% en el navegador.',
   },
   header: { open: 'Ábrela →' },
   hero: {
@@ -131,9 +131,9 @@ const es: XmlViewerText = {
 
 const en: XmlViewerText = {
   meta: {
-    title: 'XML Viewer — XML and JSON viewer and CSV editor · Gerard Fortea',
+    title: 'XML Viewer — XML, JSON & CSV viewer · Gerard Fortea',
     description:
-      'XML Viewer: paste an XML or JSON and browse it in a collapsible tree with search, XPath and JSONPath, or edit a CSV as a table. Fast with files of tens of MB and all in the browser.',
+      'Browse large XML and JSON files in a collapsible tree with XPath and JSONPath search, or edit CSV as a table. Fast, private and 100% in-browser.',
   },
   header: { open: 'Open it →' },
   hero: {

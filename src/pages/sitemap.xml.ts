@@ -10,12 +10,13 @@ import { alternates } from '../i18n';
  * A page is listed in Spanish or English only if its route file exists (src/pages/es/<slug>.astro…, see
  * `hasRoute`), so pages that are still Catalan-only never point to a missing URL.
  */
-const paths = ['/', '/serveis', ...projects.map((p) => `/${p.slug}`)];
+const paths = ['/', '/serveis', '/apps', ...projects.map((p) => `/${p.slug}`)];
 
 export const GET: APIRoute = () => {
+  const lastmod = new Date().toISOString().slice(0, 10);
   const urls = paths
     .flatMap((path) => {
-      const priority = path === '/' ? '1.0' : path === '/serveis' ? '0.9' : '0.7';
+      const priority = path === '/' ? '1.0' : path === '/serveis' ? '0.9' : path === '/apps' ? '0.8' : '0.7';
       const versions = alternates(path);
       // hreflang only when there is more than one language (versions[0] is always the Catalan one).
       const links =
@@ -24,7 +25,7 @@ export const GET: APIRoute = () => {
               .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}"/>\n`)
               .join('')
           : '';
-      return versions.map(({ href }) => `  <url>\n    <loc>${href}</loc>\n${links}    <priority>${priority}</priority>\n  </url>`);
+      return versions.map(({ href }) => `  <url>\n    <loc>${href}</loc>\n    <lastmod>${lastmod}</lastmod>\n${links}    <priority>${priority}</priority>\n  </url>`);
     })
     .join('\n');
 

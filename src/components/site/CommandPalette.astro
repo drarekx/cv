@@ -54,10 +54,11 @@ const entries: PaletteEntry[] = [
   { id: 'sec-home', group: 'sections', label: t.items.home, href: localePath(lang, '/'), keywords: 'inici inicio home portada' },
   { id: 'sec-gestio', group: 'sections', label: t.items.management, href: localePath(lang, '/#gestio'), swatch: '#1db037', keywords: 'gestio gestion management software' },
   { id: 'sec-webs', group: 'sections', label: t.items.webProjects, href: localePath(lang, '/#webs'), swatch: '#ca4dfa', keywords: 'webs proyectos projectes web' },
-  { id: 'sec-apps', group: 'sections', label: t.items.apps, href: localePath(lang, '/#utilitats'), swatch: '#d07b18', keywords: 'apps utilitats utilidades mac tools' },
+  { id: 'sec-ia', group: 'sections', label: t.items.aiConsulting, href: localePath(lang, '/#consultoria-ia'), swatch: '#d07b18', keywords: 'ia ai consultoria consultoría automatitzacio automatización procesos processos models eines' },
+  { id: 'sec-apps', group: 'sections', label: t.items.apps, href: localePath(lang, '/apps'), swatch: '#d07b18', keywords: 'apps utilitats utilidades mac tools' },
   { id: 'sec-exp', group: 'sections', label: t.items.experience, href: localePath(lang, '/#experiencia'), keywords: 'cv experiencia experiència feina treball' },
   { id: 'sec-serveis', group: 'sections', label: t.items.services, href: localePath(lang, '/serveis'), keywords: 'serveis servicios services pimes pymes olot garrotxa' },
-  { id: 'sec-contact', group: 'sections', label: t.items.contact, href: base === '/serveis' ? '#contacte' : localePath(lang, '/#contacte'), keywords: 'contacte contacto contact formulari mail' },
+  { id: 'sec-contact', group: 'sections', label: t.items.contact, href: base === '/serveis' || base === '/apps' ? '#contacte' : localePath(lang, '/#contacte'), keywords: 'contacte contacto contact formulari mail' },
 
   // Projects
   ...projects.map((p) => ({
@@ -107,7 +108,7 @@ const paletteCopy = {
   class="cmd-dialog m-auto mt-[10vh] w-[min(600px,calc(100vw-2rem))] max-h-[76vh] flex-col overflow-hidden border border-ink bg-paper p-0 font-display text-ink shadow-[8px_8px_0_var(--color-ink)]"
 >
   <h1 id="cmd-palette-title" class="sr-only">{t.title}</h1>
-  <div class="flex items-center gap-3 border-b border-ink bg-white px-4 py-3">
+  <search class="flex items-center gap-3 border-b border-ink bg-white px-4 py-3">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4 shrink-0 text-graphite" aria-hidden="true">
       <circle cx="7" cy="7" r="4.5"></circle>
       <path d="M10.5 10.5 14 14" stroke-linecap="square"></path>
@@ -129,7 +130,7 @@ const paletteCopy = {
       aria-label={t.close}
       class="btn-tactile flex min-h-9 shrink-0 cursor-pointer items-center border border-line px-2.5 font-mono text-xs text-graphite hover:border-ink hover:text-ink"
     >Esc</button>
-  </div>
+  </search>
 
   <div id="cmd-palette-list" data-cmd-list class="flex flex-1 flex-col overflow-y-auto px-2 py-2">
     {groups.map((g) => (

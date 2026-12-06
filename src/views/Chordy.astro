@@ -54,6 +54,7 @@ const jsonLd = {
   applicationCategory: 'MultimediaApplication',
   softwareVersion: p.version?.replace(/^v/, ''),
   codeRepository: p.repo,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   author: { '@id': 'https://www.gerardfortea.com/#gerard' },
 };
 ---

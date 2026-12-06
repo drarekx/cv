@@ -10,7 +10,7 @@ import type { Lang } from '../index';
 
 const ca = {
   meta: {
-    title: "Atajoly — canvia d'app amb el polze al Mac · Gerard Fortea",
+    title: "Atajoly — canvia d'app amb ⌘ dret · Gerard Fortea",
     description:
       "Atajoly: mantén ⌘ dret i prem la inicial d'una app per posar-la al davant. App de barra de menús per a macOS, sense permisos i amb teclat visual.",
   },
@@ -100,7 +100,7 @@ export type AtajolyText = typeof ca;
 
 const es: AtajolyText = {
   meta: {
-    title: 'Atajoly — cambia de app con el pulgar en el Mac · Gerard Fortea',
+    title: 'Atajoly — cambia de app con ⌘ derecho · Gerard Fortea',
     description:
       'Atajoly: mantén ⌘ derecho y pulsa la inicial de una app para ponerla delante. App de barra de menús para macOS, sin permisos y con teclado visual.',
   },
@@ -184,7 +184,7 @@ const es: AtajolyText = {
 
 const en: AtajolyText = {
   meta: {
-    title: 'Atajoly — switch apps with your thumb on the Mac · Gerard Fortea',
+    title: 'Atajoly — switch Mac apps with right ⌘ · Gerard Fortea',
     description:
       "Atajoly: hold right ⌘ and press an app's initial to bring it to the front. Menu bar app for macOS, no permissions needed, with a visual keyboard.",
   },

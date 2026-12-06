@@ -7,9 +7,9 @@ import type { Lang } from '../index';
 const ca = {
   // <head>
   meta: {
-    title: 'Ledly — ambilight per al Mac i Windows amb Arduino · Gerard Fortea',
+    title: 'Ledly — ambilight Mac i Windows · Gerard Fortea',
     description:
-      'Ledly: una tira de LEDs darrere del monitor que segueix els colors de la pantalla, fa efectes i balla amb la música. Per al Mac i Windows, amb un Arduino Nano i una tira WS2812B.',
+      'Tira de LEDs darrere del monitor que segueix els colors de la pantalla, fa efectes i reacciona a la música. Per a Mac i Windows amb Arduino Nano.',
   },
 
   // Header
@@ -75,9 +75,9 @@ export type LedlyText = typeof ca;
 
 const es: LedlyText = {
   meta: {
-    title: 'Ledly — ambilight para Mac y Windows con Arduino · Gerard Fortea',
+    title: 'Ledly — ambilight Mac y Windows · Gerard Fortea',
     description:
-      'Ledly: una tira de LEDs detrás del monitor que sigue los colores de la pantalla, hace efectos y baila con la música. Para Mac y Windows, con un Arduino Nano y una tira WS2812B.',
+      'Tira de LEDs detrás del monitor que sigue los colores de la pantalla, hace efectos y baila con la música. Para Mac y Windows con Arduino Nano.',
   },
 
   header: {
@@ -134,9 +134,9 @@ const es: LedlyText = {
 
 const en: LedlyText = {
   meta: {
-    title: 'Ledly — ambilight for Mac and Windows with Arduino · Gerard Fortea',
+    title: 'Ledly — ambilight for Mac & Windows · Gerard Fortea',
     description:
-      'Ledly: an LED strip behind the monitor that follows the colors of the screen, runs effects and dances to music. For Mac and Windows, with an Arduino Nano and a WS2812B strip.',
+      'LED strip behind your monitor that mirrors screen colors, runs effects and reacts to music. Open-source app for Mac and Windows with Arduino Nano.',
   },
 
   header: {

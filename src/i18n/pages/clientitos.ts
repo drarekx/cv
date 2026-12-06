@@ -7,9 +7,9 @@ import type { Lang } from '../index';
  */
 const ca = {
   meta: {
-    title: 'Clientitos — clients simulats que proven la teva web · Gerard Fortea',
+    title: 'Clientitos — clients simulats per a webs · Gerard Fortea',
     description:
-      "Clientitos omple una web de clients simulats, cadascun amb personalitat, pressupost i intenció, que naveguen en un Chrome de debò. I un equip d'experts en SEO, disseny, accessibilitat, mòbil i traduccions la revisa i comprova els arreglos.",
+      "Clients simulats amb personalitat i pressupost proven la teva web en un Chrome real, i un equip d'experts en SEO, UX i accessibilitat la revisa.",
   },
   header: { team: "L'equip" },
   hero: {
@@ -131,9 +131,9 @@ export type ClientitosText = typeof ca;
 
 const es: ClientitosText = {
   meta: {
-    title: 'Clientitos — clientes simulados que prueban tu web · Gerard Fortea',
+    title: 'Clientitos — clientes simulados para webs · Gerard Fortea',
     description:
-      'Clientitos llena una web de clientes simulados, cada uno con personalidad, presupuesto e intención, que navegan en un Chrome de verdad. Y un equipo de expertos en SEO, diseño, accesibilidad, móvil y traducciones la revisa y comprueba los arreglos.',
+      'Clientes simulados con personalidad y presupuesto prueban tu web en Chrome real, y un equipo de expertos en SEO, diseño y accesibilidad la revisa.',
   },
   header: { team: 'El equipo' },
   hero: {
@@ -247,9 +247,9 @@ const es: ClientitosText = {
 
 const en: ClientitosText = {
   meta: {
-    title: 'Clientitos — simulated customers that test your website · Gerard Fortea',
+    title: 'Clientitos — simulated web user testing · Gerard Fortea',
     description:
-      'Clientitos fills a website with simulated customers, each with a personality, a budget and an intent, browsing in a real Chrome. A team of experts in SEO, design, accessibility, mobile and translations then reviews the site and checks the fixes.',
+      'Simulated customers with personalities and budgets test your site in real Chrome while expert agents review SEO, UX, mobile and accessibility.',
   },
   header: { team: 'The team' },
   hero: {

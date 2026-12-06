@@ -48,6 +48,7 @@ const jsonLd = {
   applicationCategory: 'DeveloperApplication',
   softwareVersion: p.version?.replace(/^v/, ''),
   codeRepository: p.repo,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   inLanguage: lang,
   author: { '@id': 'https://www.gerardfortea.com/#gerard' },
 };
@@ -136,9 +137,9 @@ const installText = t.install.text.replace('{tly}', () => hl('tly')).replace('{f
           ))}
         </ul>
       </div>
-      <pre tabindex="0" aria-label={t.cli.label} class="m-0 min-w-0 flex-[999_1_460px] overflow-x-auto rounded-[14px] border border-[#262c36] bg-[#0d1014] p-[22px] font-mono text-[13px] leading-[1.9]">{cli.map(([cmd, comment]) => (
-        <div><span class="text-[#aab2bd]">$</span> {cmd}{comment && <span class="text-[#aab2bd]">{'    '}{comment}</span>}</div>
-      ))}</pre>
+      <pre role="region" tabindex="0" aria-label={t.cli.label} class="m-0 min-w-0 flex-[999_1_460px] overflow-x-auto rounded-[14px] border border-[#262c36] bg-[#0d1014] p-[22px] font-mono text-[13px] leading-[1.9]"><code class="block">{cli.map(([cmd, comment]) => (
+        <span class="block"><span class="text-[#aab2bd]">$</span> {cmd}{comment && <span class="text-[#aab2bd]">{'    '}{comment}</span>}</span>
+      ))}</code></pre>
     </section>
 
     <section id="installa" class="mx-auto max-w-[1240px] px-6 pt-[72px] pb-24">

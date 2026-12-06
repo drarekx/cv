@@ -6,9 +6,9 @@ import type { Lang } from '../index';
  */
 const ca = {
   meta: {
-    title: 'sepa-gen — IBAN, NIF, NIE i CIF de prova · Gerard Fortea',
+    title: 'sepa-gen — IBAN SEPA, NIF, NIE i CIF · Gerard Fortea',
     description:
-      'sepa-gen genera i valida IBAN de 24 països SEPA i NIF, NIE i CIF ficticis, vàlids de format, per provar programari sense fer servir dades de ningú. Tot al navegador.',
+      'Genera i valida IBAN de 24 països SEPA i NIF, NIE i CIF ficticis de format vàlid per provar programari sense dades reals. Gratuït i al navegador.',
   },
   header: { open: 'Obre-la →' },
   hero: {
@@ -64,9 +64,9 @@ export type SepaGeneratorText = typeof ca;
 
 const es: SepaGeneratorText = {
   meta: {
-    title: 'sepa-gen — IBAN, NIF, NIE y CIF de prueba · Gerard Fortea',
+    title: 'sepa-gen — IBAN SEPA, NIF, NIE y CIF · Gerard Fortea',
     description:
-      'sepa-gen genera y valida IBAN de 24 países SEPA y NIF, NIE y CIF ficticios, válidos de formato, para probar software sin usar datos de nadie. Todo en el navegador.',
+      'Genera y valida IBAN de 24 países SEPA y NIF, NIE y CIF ficticios con formato válido para probar software sin datos reales. Gratis en el navegador.',
   },
   header: { open: 'Ábrela →' },
   hero: {
@@ -119,9 +119,9 @@ const es: SepaGeneratorText = {
 
 const en: SepaGeneratorText = {
   meta: {
-    title: 'sepa-gen — test IBAN, NIF, NIE and CIF numbers · Gerard Fortea',
+    title: 'sepa-gen — test SEPA IBAN, NIF & CIF · Gerard Fortea',
     description:
-      "sepa-gen generates and validates IBANs from 24 SEPA countries and fictitious NIF, NIE and CIF numbers, valid in format, to test software without using anyone's data. All in the browser.",
+      'Generate and validate test IBANs for 24 SEPA countries plus Spanish NIF, NIE and CIF numbers with valid check digits. Free, runs in your browser.',
   },
   header: { open: 'Open it →' },
   hero: {

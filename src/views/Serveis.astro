@@ -133,7 +133,7 @@ const jsonLd = {
 
     <section id="serveis" aria-labelledby="serveis-titol" class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 pt-20 pb-20">
       <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-        <h2 id="serveis-titol" class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.services.title}</h2>
+        <h2 id="serveis-titol" data-h2-read="fageda" class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.services.title}</h2>
         <p class="max-w-[440px] leading-relaxed text-graphite">{t.services.text}</p>
       </div>
       <div class="grid gap-px border border-ink bg-ink md:grid-cols-2">
@@ -164,7 +164,7 @@ const jsonLd = {
     <section id="casos" aria-labelledby="casos-titol" class="border-t border-ink bg-white">
       <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 pt-20 pb-20">
         <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <h2 id="casos-titol" class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.cases.title}</h2>
+          <h2 id="casos-titol" data-h2-read="violeta" class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.cases.title}</h2>
           <p class="max-w-[440px] leading-relaxed text-graphite">{t.cases.text}</p>
         </div>
         <ol class="grid gap-6 lg:grid-cols-3">
@@ -220,7 +220,7 @@ const jsonLd = {
       <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 pt-20 pb-24">
         <div class="grid gap-x-16 gap-y-10 md:grid-cols-[2fr_1fr]">
           <div class="flex min-w-0 flex-col gap-5">
-            <h2 class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.nearby.title}</h2>
+            <h2 data-h2-read="lava" class="font-display text-[clamp(34px,4.4vw,60px)] leading-[1] font-medium tracking-[-0.03em]">{t.nearby.title}</h2>
             <p class="max-w-[640px] text-[17px] leading-relaxed text-graphite [&_strong]:font-medium [&_strong]:text-ink" set:html={t.nearby.text} />
           </div>
           <div class="flex flex-col gap-4">

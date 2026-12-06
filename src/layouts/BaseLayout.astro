@@ -112,5 +112,37 @@ const xDefault = others.find((a) => a.lang === defaultLang);
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:px-5 focus:py-3 focus:font-medium focus:text-paper">{t.skipLink}</a>
     <slot />
     <CommandPalette lang={lang} />
+    <script>
+      // Progressive letter split for [data-h2-read] headings so hover sweeps letter-by-letter
+      // in each section's brand accent while preserving clean screen-reader output & word wrapping.
+      const headings = document.querySelectorAll<HTMLElement>('[data-h2-read]');
+      if (headings.length > 0 && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const needsIndexFallback = !CSS.supports('animation-delay: calc(sibling-index() * 0.1s)');
+        for (const h2 of headings) {
+          const text = h2.textContent?.trim();
+          if (!text || h2.dataset.h2Split === 'true') continue;
+          h2.dataset.h2Split = 'true';
+          h2.setAttribute('aria-label', text);
+          const frag = document.createDocumentFragment();
+          let idx = 0;
+          for (const ch of Array.from(text)) {
+            if (/\s/.test(ch)) {
+              frag.appendChild(document.createTextNode(ch));
+            } else {
+              idx += 1;
+              const span = document.createElement('span');
+              span.className = 'h2-ch';
+              span.setAttribute('aria-hidden', 'true');
+              span.textContent = ch;
+              if (needsIndexFallback) {
+                span.style.setProperty('--sibling-index', String(idx));
+              }
+              frag.appendChild(span);
+            }
+          }
+          h2.replaceChildren(frag);
+        }
+      }
+    </script>
   </body>
 </html>

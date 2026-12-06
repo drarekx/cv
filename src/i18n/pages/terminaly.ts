@@ -10,9 +10,9 @@ import type { Lang } from '../index';
 
 const ca = {
   meta: {
-    title: 'Terminaly — tots els teus agents, un sol terminal · Gerard Fortea',
+    title: 'Terminaly — agents i terminal a macOS · Gerard Fortea',
     description:
-      "App nativa de macOS per dirigir sessions de Claude Code, Codex, opencode i shell per projecte. Un agent en pot dirigir d'altres en swarm, cadascun en el seu worktree.",
+      'App nativa de macOS per dirigir Claude Code, Codex, opencode i shell per projecte, amb swarms d’agents cadascun en el seu git worktree.',
   },
 
   header: {
@@ -148,9 +148,9 @@ export type TerminalyText = typeof ca;
 
 const es: TerminalyText = {
   meta: {
-    title: 'Terminaly — todos tus agentes, un solo terminal · Gerard Fortea',
+    title: 'Terminaly — agentes y terminal en macOS · Gerard Fortea',
     description:
-      'App nativa de macOS para dirigir sesiones de Claude Code, Codex, opencode y shell por proyecto. Un agente puede dirigir a otros en swarm, cada uno en su worktree.',
+      'App nativa de macOS para dirigir Claude Code, Codex, opencode y shell por proyecto, con swarms de agentes cada uno en su git worktree.',
   },
 
   header: {
@@ -270,7 +270,7 @@ const es: TerminalyText = {
 
 const en: TerminalyText = {
   meta: {
-    title: 'Terminaly — all your agents, one terminal · Gerard Fortea',
+    title: 'Terminaly — agent terminal for macOS · Gerard Fortea',
     description:
       'Native macOS app to run Claude Code, Codex, opencode and shell sessions by project. One agent can direct others in a swarm, each in its own worktree.',
   },

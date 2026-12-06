@@ -32,10 +32,12 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name: p.name,
   url: `${site}${canonicalPath(localePath(lang, `/${p.slug}`))}`,
+  description: t.meta.description,
   operatingSystem: 'macOS, Windows',
   applicationCategory: 'UtilitiesApplication',
   softwareVersion: p.version?.replace(/^v/, ''),
   codeRepository: p.repo,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   inLanguage: lang,
   author: { '@id': 'https://www.gerardfortea.com/#gerard' },
 };
@@ -121,11 +123,11 @@ const jsonLd = {
     </section>
 
     <section class="mx-auto flex max-w-[1160px] flex-col gap-6 px-6 pb-20">
-      <h2 class="font-sora text-[clamp(30px,4vw,48px)] leading-[1.05] font-semibold tracking-[-0.03em]">{t.api.title}</h2>
+      <h2 id="ledly-api-title" class="font-sora text-[clamp(30px,4vw,48px)] leading-[1.05] font-semibold tracking-[-0.03em]">{t.api.title}</h2>
       <p class="max-w-[680px] text-[17px] leading-relaxed text-[#b9b8b1]">
         {t.api.text}
       </p>
-      <pre class="overflow-x-auto rounded-xl border border-[#24262c] bg-[#121318] p-5 font-mono text-[13px] leading-relaxed text-[#ecebe6]"><code>curl -X POST localhost:8765/api/state \
+      <pre role="region" aria-labelledby="ledly-api-title" tabindex="0" class="overflow-x-auto rounded-xl border border-[#24262c] bg-[#121318] p-5 font-mono text-[13px] leading-relaxed text-[#ecebe6]"><code>curl -X POST localhost:8765/api/state \
   -d '&#123;"effect":"strobe","color":"#FF0000","duration":3&#125;'</code></pre>
     </section>
 

@@ -278,3 +278,60 @@ dialog.cmd-dialog[open]:not([data-closing]) {
     transition-duration: 80ms;
   }
 }
+
+/* Section H2 reading-wave hover highlight: sweeps letter-by-letter in each section's brand accent. */
+[data-h2-read] {
+  --h2-accent: var(--color-fageda-deep);
+  --h2-bright: var(--color-fageda);
+  --stagger-time: 18ms;
+}
+[data-h2-read="violeta"] {
+  --h2-accent: var(--color-violeta-deep);
+  --h2-bright: var(--color-violeta);
+}
+[data-h2-read="lava"] {
+  --h2-accent: var(--color-lava-deep);
+  --h2-bright: var(--color-lava);
+}
+[data-h2-read="fageda-dark"] {
+  --h2-accent: var(--color-fageda);
+  --h2-bright: #5ce674;
+}
+
+[data-h2-read] .h2-ch {
+  transition: color 240ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-h2-read] {
+    transition: color 200ms ease;
+  }
+  [data-h2-read]:hover {
+    color: var(--h2-accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes h2-read-letter {
+    38% {
+      color: var(--h2-bright);
+      text-shadow: 0 0 12px color-mix(in srgb, var(--h2-bright) 42%, transparent);
+    }
+    100% {
+      color: var(--h2-accent);
+      text-shadow: 0 0 0 transparent;
+    }
+  }
+
+  [data-h2-read]:hover .h2-ch {
+    animation: h2-read-letter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc((var(--sibling-index, 1) - 1) * var(--stagger-time));
+  }
+
+  /* Gate sibling-index() with a literal time value so non-supporting browsers keep the --sibling-index fallback. */
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    [data-h2-read]:hover .h2-ch {
+      animation-delay: calc((sibling-index() - 1) * var(--stagger-time));
+    }
+  }
+}

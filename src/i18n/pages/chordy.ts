@@ -7,9 +7,9 @@ import type { Lang } from '../index';
  */
 const ca = {
   meta: {
-    title: "Chordy — acords al Mac, amb l'iPad i l'iPhone de comandament · Gerard Fortea",
+    title: 'Chordy — acords al Mac amb iPad i iPhone · Gerard Fortea',
     description:
-      "Chordy: cada tecla toca un grau de l'escala ja harmonitzat i W A S D en canvien el color. Loops, sintetitzador, instruments reals, MIDI i caixa de ritmes al Mac, amb l'iPad i l'iPhone de comandament.",
+      "Toca progressions d'acords al Mac amb teclat o MIDI: loops, sintetitzador, caixa de ritmes i comandament remot des de l'iPad i l'iPhone.",
   },
   header: { install: 'Instal·la-la' },
   hero: {
@@ -97,9 +97,9 @@ export type ChordyText = typeof ca;
 
 const es: ChordyText = {
   meta: {
-    title: 'Chordy — acordes en el Mac, con el iPad y el iPhone de mando · Gerard Fortea',
+    title: 'Chordy — acordes en Mac con iPad y iPhone · Gerard Fortea',
     description:
-      'Chordy: cada tecla toca un grado de la escala ya armonizado y W A S D cambian su color. Loops, sintetizador, instrumentos reales, MIDI y caja de ritmos en el Mac, con el iPad y el iPhone de mando.',
+      'Toca progresiones de acordes en el Mac con teclado o MIDI: loops, sintetizador, caja de ritmos y mando remoto desde el iPad y el iPhone.',
   },
   header: { install: 'Instálala' },
   hero: {
@@ -180,9 +180,9 @@ const es: ChordyText = {
 
 const en: ChordyText = {
   meta: {
-    title: 'Chordy — chords on the Mac, with the iPad and iPhone as a remote · Gerard Fortea',
+    title: 'Chordy — Mac chords with iPad remote · Gerard Fortea',
     description:
-      'Chordy: each key plays a degree of the scale already harmonized and W A S D change its color. Loops, synthesizer, real instruments, MIDI and drum machine on the Mac, with the iPad and iPhone as a remote.',
+      'Play chord progressions on Mac with keyboard or MIDI: loops, synth, real instruments, drum machine and remote control from your iPad and iPhone.',
   },
   header: { install: 'Install it' },
   hero: {

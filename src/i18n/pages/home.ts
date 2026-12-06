@@ -3,16 +3,16 @@
  *
  * Strings with markup (`<strong>`, `<a href="/…">`) are rendered as HTML: write links with the Catalan path,
  * the view localizes them. The Catalan object is the reference; `es` and `en` must have the same keys.
- * Project one-liners for the Utilitats / Apps lists come from src/data/projects.ts (summary).
+ * Project one-liners for the web cards come from src/data/projects.ts (summary).
  */
 import type { Lang } from '../index';
 
 const ca = {
   // <head>: title, description and the JSON-LD
   meta: {
-    title: 'Gerard Fortea · Programador sènior a Olot · Aplicacions de gestió',
+    title: 'Gerard Fortea · Programador a Olot · Gestió a mida',
     description:
-      "Gerard Fortea, programador sènior a la Garrotxa (Olot) amb més de 15 anys d'experiència. Aplicacions de gestió a mida, automatitzacions i assessorament en IA per a empreses i entitats.",
+      "Programador sènior a Olot i la Garrotxa (+15 anys). Aplicacions de gestió a mida, automatitzacions i assessorament en IA per a empreses i entitats.",
     jobTitle: 'Programador sènior fullstack',
     personDescription:
       'Programador sènior a la Garrotxa (Olot) especialitzat en aplicacions de gestió a mida amb les últimes tecnologies.',
@@ -31,8 +31,8 @@ const ca = {
       { text: "Del requisit a l'app en marxa", tag: 'mètode', href: '#gestio' },
       { text: 'Assessorament tècnic', tag: 'serveis', href: '/serveis' },
       { text: 'Panells per a equips reals', tag: 'panells', href: '#webs' },
-      { text: 'Assessorament IA', tag: 'IA', href: '/serveis' },
-      { text: 'Automatització de processos', tag: 'processos', href: '#projectes' },
+      { text: 'Assessorament IA', tag: 'IA', href: '#consultoria-ia' },
+      { text: 'Automatització de processos', tag: 'processos', href: '#consultoria-ia' },
       { text: 'Experiència professional', tag: 'CV', href: '#experiencia' },
       { text: 'Més de 15 anys programant', tag: '+50 projectes', href: '#experiencia' },
     ],
@@ -44,12 +44,12 @@ const ca = {
     ctaCv: 'Llegir el CV',
   },
 
-  // The relief under the hero: three links into the page
+  // The relief above the marquee: three links into the page
   relief: {
     label: 'Què faig',
     management: 'Aplicacions de gestió',
     web: 'Projectes web',
-    apps: 'Apps i utilitats',
+    ai: 'Consultoria IA',
     pausePulses: 'Pausa els polsos del circuit',
     playPulses: 'Reprèn els polsos del circuit',
   },
@@ -124,14 +124,27 @@ const ca = {
     newTab: " (s'obre en una pestanya nova)",
   },
 
-  // #utilitats and #apps (the one-liners come from projects.ts)
-  utilities: {
-    title: 'Utilitats',
-    text: 'Eines web gratuïtes per a programadors. Tot passa al navegador.',
-  },
-  apps: {
-    title: 'Apps i eines, per gust',
-    text: "Per al Mac, l'iPad, Windows i el navegador.",
+  // #consultoria-ia: AI consulting & internal process optimization
+  aiConsulting: {
+    kicker: 'Consultoria IA i processos',
+    title: "Consultoria IA i automatització de processos",
+    text: "T'ajudo a aprofitar la intel·ligència artificial de manera pràctica: automatitzant processos amb els models d'IA adequats o analitzant els fluxos interns del teu equip per optimitzar-los i triar les eines que realment us encaixen.",
+    pillars: [
+      {
+        title: "Automatització amb models d'IA",
+        text: "Connecto diferents models d'IA (text, visió, extracció de dades) als teus processos reals: classificar correus o documents, generar resums, preparar respostes o moure dades automàticament sense casar-te amb un sol proveïdor.",
+      },
+      {
+        title: 'Anàlisi i optimització de processos interns',
+        text: "Revisem com treballa l'equip avui: detectem colls d'ampolla, feina duplicada i passos manuals que fan perdre hores, i redissenyem el flux perquè sigui més clar i àgil abans d'automatitzar res.",
+      },
+      {
+        title: "Tria de les eines adequades",
+        text: "No sempre cal desenvolupar programari a mida ni pagar llicències cares. T'ajudo a comparar i escollir les eines, APIs o plataformes que s'ajusten al teu pressupost, privacitat i ritme de treball.",
+      },
+    ],
+    ctaContact: 'Parlem dels teus processos',
+    appsLink: 'Busques les meves apps i utilitats gratuïtes?',
   },
 
   // #experiencia: jobs, newest first
@@ -244,9 +257,9 @@ export type HomeText = typeof ca;
 
 const es: HomeText = {
   meta: {
-    title: 'Gerard Fortea · Programador sénior en Olot · Aplicaciones de gestión',
+    title: 'Gerard Fortea · Programador en Olot · Gestión a medida',
     description:
-      'Gerard Fortea, programador sénior en la Garrotxa (Olot) con más de 15 años de experiencia. Aplicaciones de gestión a medida, automatizaciones y asesoramiento en IA para empresas y entidades.',
+      'Programador sénior en Olot y la Garrotxa (+15 años). Aplicaciones de gestión a medida, automatizaciones y asesoramiento en IA para empresas y entidades.',
     jobTitle: 'Programador sénior fullstack',
     personDescription:
       'Programador sénior en la Garrotxa (Olot) especializado en aplicaciones de gestión a medida con las últimas tecnologías.',
@@ -264,8 +277,8 @@ const es: HomeText = {
       { text: 'Del requisito a la app en marcha', tag: 'método', href: '#gestio' },
       { text: 'Asesoramiento técnico', tag: 'servicios', href: '/serveis' },
       { text: 'Paneles para equipos reales', tag: 'paneles', href: '#webs' },
-      { text: 'Asesoramiento IA', tag: 'IA', href: '/serveis' },
-      { text: 'Automatización de procesos', tag: 'procesos', href: '#projectes' },
+      { text: 'Asesoramiento IA', tag: 'IA', href: '#consultoria-ia' },
+      { text: 'Automatización de procesos', tag: 'procesos', href: '#consultoria-ia' },
       { text: 'Experiencia profesional', tag: 'CV', href: '#experiencia' },
       { text: 'Más de 15 años programando', tag: '+50 proyectos', href: '#experiencia' },
     ],
@@ -281,7 +294,7 @@ const es: HomeText = {
     label: 'Qué hago',
     management: 'Aplicaciones de gestión',
     web: 'Proyectos web',
-    apps: 'Apps y utilidades',
+    ai: 'Consultoría IA',
     pausePulses: 'Pausar los pulsos del circuito',
     playPulses: 'Reanudar los pulsos del circuito',
   },
@@ -350,13 +363,26 @@ const es: HomeText = {
     newTab: ' (se abre en una pestaña nueva)',
   },
 
-  utilities: {
-    title: 'Utilidades',
-    text: 'Herramientas web gratuitas para programadores. Todo pasa en el navegador.',
-  },
-  apps: {
-    title: 'Apps y herramientas, por gusto',
-    text: 'Para Mac, iPad, Windows y el navegador.',
+  aiConsulting: {
+    kicker: 'Consultoría IA y procesos',
+    title: 'Consultoría IA y automatización de procesos',
+    text: 'Te ayudo a aprovechar la inteligencia artificial de forma práctica: automatizando procesos con los modelos de IA adecuados o analizando los flujos internos de tu equipo para optimizarlos y encontrar las herramientas que realmente os encajan.',
+    pillars: [
+      {
+        title: 'Automatización con modelos de IA',
+        text: 'Conecto distintos modelos de IA (texto, visión, extracción de datos) a tus procesos reales: clasificar correos o documentos, generar resúmenes, preparar respuestas o mover datos automáticamente sin depender de un solo proveedor.',
+      },
+      {
+        title: 'Análisis y optimización de procesos internos',
+        text: 'Revisamos cómo trabaja el equipo hoy: detectamos cuellos de botella, trabajo duplicado y pasos manuales que hacen perder horas, y rediseñamos el flujo para que sea más claro y ágil antes de automatizar nada.',
+      },
+      {
+        title: 'Elección de las herramientas adecuadas',
+        text: 'No siempre hace falta desarrollar software a medida ni pagar licencias caras. Te ayudo a comparar y elegir las herramientas, APIs o plataformas que se ajustan a tu presupuesto, privacidad y ritmo de trabajo.',
+      },
+    ],
+    ctaContact: 'Hablemos de tus procesos',
+    appsLink: '¿Buscas mis apps y utilidades gratuitas?',
   },
 
   experience: {
@@ -464,9 +490,9 @@ const es: HomeText = {
 
 const en: HomeText = {
   meta: {
-    title: 'Gerard Fortea · Senior developer in Olot · Business software',
+    title: 'Gerard Fortea · Senior Developer · Business Software',
     description:
-      'Gerard Fortea, senior developer in la Garrotxa (Olot) with over 15 years of experience. Custom business software, process automation and AI consulting for companies and nonprofits.',
+      'Senior developer in Olot, Catalonia (15+ years). Custom business software, process automation and AI consulting for companies, schools and nonprofits.',
     jobTitle: 'Senior full-stack developer',
     personDescription: 'Senior developer in la Garrotxa (Olot) who builds custom business software with current technologies.',
     knowsAbout: ['Custom business software', 'Full-stack web development', 'Artificial intelligence'],
@@ -483,8 +509,8 @@ const en: HomeText = {
       { text: 'From idea to running software', tag: 'process', href: '#gestio' },
       { text: 'Technical consulting', tag: 'services', href: '/serveis' },
       { text: 'Dashboards for real teams', tag: 'panels', href: '#webs' },
-      { text: 'AI consulting', tag: 'AI', href: '/serveis' },
-      { text: 'Process automation', tag: 'workflows', href: '#projectes' },
+      { text: 'AI consulting', tag: 'AI', href: '#consultoria-ia' },
+      { text: 'Process automation', tag: 'workflows', href: '#consultoria-ia' },
       { text: 'Senior experience', tag: 'CV', href: '#experiencia' },
       { text: '15+ years building software', tag: '50+ projects', href: '#experiencia' },
     ],
@@ -500,7 +526,7 @@ const en: HomeText = {
     label: 'What I do',
     management: 'Business software',
     web: 'Web projects',
-    apps: 'Apps and utilities',
+    ai: 'AI consulting',
     pausePulses: 'Pause circuit pulses',
     playPulses: 'Play circuit pulses',
   },
@@ -568,13 +594,26 @@ const en: HomeText = {
     newTab: ' (opens in a new tab)',
   },
 
-  utilities: {
-    title: 'Utilities',
-    text: 'Free web tools for developers. Everything runs in the browser.',
-  },
-  apps: {
-    title: 'Apps and tools, just for fun',
-    text: 'For Mac, iPad, Windows and the browser.',
+  aiConsulting: {
+    kicker: 'AI & process consulting',
+    title: 'AI consulting and process automation',
+    text: "I help you put AI to practical use: automating workflows with the right AI models, or analyzing your team's internal processes to streamline them and choose tools that genuinely fit.",
+    pillars: [
+      {
+        title: 'Automation with AI models',
+        text: 'I connect the right AI models (text, vision, data extraction) to your real workflows: sorting emails and documents, generating summaries, assisted drafting and moving data automatically without vendor lock-in.',
+      },
+      {
+        title: 'Internal process analysis & optimization',
+        text: 'We review how your team works today: spotting bottlenecks, duplicated effort and manual steps that waste hours, and simplifying the workflow before automating anything.',
+      },
+      {
+        title: 'Choosing the right tools',
+        text: 'You do not always need custom software or costly subscriptions. I help you evaluate and select the tools, APIs or platforms that match your budget, privacy requirements and way of working.',
+      },
+    ],
+    ctaContact: "Let's talk about your workflows",
+    appsLink: 'Looking for my free apps and utilities?',
   },
 
   experience: {

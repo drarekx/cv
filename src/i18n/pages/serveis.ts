@@ -9,9 +9,9 @@ import type { Lang } from '../index';
 const ca = {
   // <head>: title, description and the JSON-LD
   meta: {
-    title: 'Programador web sènior a Olot i la Garrotxa · Consultor per a pimes',
+    title: 'Programador web a Olot i Garrotxa · Consultor pimes',
     description:
-      "Programador web sènior a Olot i la Garrotxa. Assessorament tecnològic i aplicacions web a mida per a pimes, del primer consell a l'aplicació en marxa.",
+      'Programador web sènior a Olot i la Garrotxa. Aplicacions a mida, automatitzacions i assessorament tecnològic per a pimes. Demana proposta.',
     jobTitle: 'Programador web sènior freelance i consultor tecnològic',
     serviceName: 'Gerard Fortea — Programador web sènior i consultor tecnològic a la Garrotxa',
     /** knowsAbout: these, then the tech names, then `knowsAboutAfter`. */
@@ -145,9 +145,9 @@ export type ServeisText = typeof ca;
 
 const es: ServeisText = {
   meta: {
-    title: 'Programador web sénior en Olot y la Garrotxa · Consultor para pymes',
+    title: 'Programador web en Olot y Garrotxa · Consultor pymes',
     description:
-      'Programador web sénior en Olot y la Garrotxa. Asesoramiento tecnológico y aplicaciones web a medida para pymes, del primer consejo a la aplicación en marcha.',
+      'Programador web sénior en Olot y la Garrotxa. Aplicaciones a medida, automatizaciones y asesoramiento tecnológico para pymes. Pide propuesta.',
     jobTitle: 'Programador web sénior freelance y consultor tecnológico',
     serviceName: 'Gerard Fortea — Programador web sénior y consultor tecnológico en la Garrotxa',
     knowsAboutBefore: ['Programación web', 'Desarrollo de aplicaciones web'],
@@ -272,9 +272,9 @@ const es: ServeisText = {
 
 const en: ServeisText = {
   meta: {
-    title: 'Senior web developer in Olot and la Garrotxa · Consultant for small businesses',
+    title: 'Web developer in Olot & la Garrotxa · SME consultant',
     description:
-      'Senior web developer in Olot and la Garrotxa. Technology consulting and custom web applications for small businesses, from the first advice to the app up and running.',
+      'Senior web developer in Olot, Catalonia. Custom web apps, process automation and tech consulting for small businesses, from first advice to launch.',
     jobTitle: 'Freelance senior web developer and technology consultant',
     serviceName: 'Gerard Fortea — Senior web developer and technology consultant in la Garrotxa',
     knowsAboutBefore: ['Web programming', 'Web application development'],

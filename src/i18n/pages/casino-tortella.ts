@@ -7,7 +7,7 @@ import type { Lang } from '../index';
 const ca = {
   // <head>
   meta: {
-    title: "Casino de Tortellà — nova web de l'entitat · Gerard Fortea",
+    title: 'Casino de Tortellà — nova web · Gerard Fortea',
     description:
       "Web del Casino de Tortellà (Garrotxa, des de 1869): agenda d'actes, espais i formularis per associar-s'hi. October CMS sobre Laravel.",
     ldName: 'Web del Casino de Tortellà',
@@ -99,9 +99,9 @@ export type CasinoText = typeof ca;
 
 const es: CasinoText = {
   meta: {
-    title: 'Casino de Tortellà — nueva web de la entidad · Gerard Fortea',
+    title: 'Casino de Tortellà — nueva web · Gerard Fortea',
     description:
-      'Web del Casino de Tortellà (la Garrotxa, desde 1869): agenda de actos, espacios y formularios para hacerse socio. October CMS sobre Laravel. La web está en catalán.',
+      'Web del Casino de Tortellà (la Garrotxa, desde 1869): agenda de actos, espacios y formularios de socio con October CMS sobre Laravel.',
     ldName: 'Web del Casino de Tortellà',
     ldDescription: 'Web de la Societat Cultural i Recreativa Casino de Tortellà: agenda de actos, espacios y formularios.',
   },
@@ -182,7 +182,7 @@ const es: CasinoText = {
 
 const en: CasinoText = {
   meta: {
-    title: 'Casino de Tortellà — new website for the association · Gerard Fortea',
+    title: 'Casino de Tortellà — club website · Gerard Fortea',
     description:
       'Website of the Casino de Tortellà (la Garrotxa, since 1869): event agenda, rooms and membership forms. October CMS on Laravel. The site is in Catalan.',
     ldName: 'Website of the Casino de Tortellà',
